@@ -4,6 +4,7 @@ import { routes, startApp } from './app';
 const html = `
   <button id="langue" data-fr="English" data-en="Français"></button>
   <p id="connexion"></p>
+  <div id="bandeau"></div>
   <main id="app"></main>`;
 
 describe('startApp', () => {
@@ -25,6 +26,7 @@ describe('startApp', () => {
     button.click();
     expect(document.querySelector('h1')?.textContent).toContain('Museum');
     expect(button.textContent).toBe('Français');
+    expect(document.title).toBe('Museum of Human Achievements');
 
     button.click();
     expect(document.querySelector('h1')?.textContent).toContain('Musée');

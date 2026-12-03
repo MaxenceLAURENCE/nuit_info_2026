@@ -6,7 +6,7 @@ Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 
 - [x] Squelette : Vite, TypeScript, ESLint, Vitest, Playwright
 - [x] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
-- [ ] Événements de la traversée : `src/traversee/`
+- [x] Événements de la traversée : `src/traversee/`
 - [ ] Quiz « pause en famille » : `src/quiz/`
 - [ ] Démo
 
