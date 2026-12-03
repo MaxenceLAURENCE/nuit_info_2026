@@ -90,6 +90,44 @@
   }
 }
 
+/* Mode sombre forcé lors du passage dans le tunnel sous la Manche */
+body.tunnel {
+  --fond: #0b1020;
+  --fond-gradient: radial-gradient(circle at 15% 0%, rgba(31, 71, 168, 0.3) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(255, 217, 102, 0.1) 0%, transparent 35%);
+  --surface: #131d36;
+  --surface-alt: #1a2747;
+  --surface-entete: rgba(11, 16, 32, 0.9);
+
+  --texte: #f2f4ff;
+  --texte-secondaire: #cbd5e1;
+
+  --accent: #ffd966;
+  --accent-hover: #ffe58f;
+  --accent-texte: #0b1020;
+  --accent-doux: rgba(255, 217, 102, 0.16);
+
+  --bordure: rgba(242, 244, 255, 0.16);
+  --ombre-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --ombre-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+body.remous {
+  animation: remous 0.4s ease-in-out 6;
+}
+
+@keyframes remous {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
 /* ==========================================================================
    Base & Reset
    ========================================================================== */
@@ -262,6 +300,51 @@ nav a[aria-current='page'] {
 
 #connexion:empty {
   display: none;
+}
+
+/* Bandeau d'événements de la traversée */
+#bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--bordure);
+  font-size: 0.92rem;
+}
+
+#bandeau:empty {
+  display: none;
+}
+
+#bandeau p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+#bandeau p:empty {
+  display: none;
+}
+
+#bandeau a {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+#bandeau button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pill);
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* ==========================================================================
