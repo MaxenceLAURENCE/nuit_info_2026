@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getLang, setLang } from '../i18n/i18n';
-import { arreter, demarrer, DUREE_ETAPE, etapeCourante, etapes, numeroEtape } from './evenements';
+import { arreter, avancer, demarrer, DUREE_ETAPE, etapeCourante, etapes, numeroEtape } from './evenements';
 
 describe('traversée', () => {
   beforeEach(() => {
@@ -58,6 +58,30 @@ describe('traversée', () => {
 
     expect(numeroEtape()).toBe(1);
     expect(getLang()).toBe('fr');
+  });
+
+  it('avance à la demande puis reprend le minuteur', () => {
+    demarrer(10);
+    vi.advanceTimersByTime(5);
+
+    avancer();
+    expect(numeroEtape()).toBe(2);
+
+    vi.advanceTimersByTime(9);
+    expect(numeroEtape()).toBe(2);
+    vi.advanceTimersByTime(1);
+    expect(numeroEtape()).toBe(3);
+  });
+
+  it('n’avance ni au repos ni après la dernière étape', () => {
+    avancer();
+    expect(numeroEtape()).toBe(0);
+
+    demarrer(10);
+    for (let i = 0; i < etapes.length + 2; i += 1) {
+      avancer();
+    }
+    expect(numeroEtape()).toBe(etapes.length);
   });
 
   it('ne prévient pas quand rien n’est en cours', () => {
