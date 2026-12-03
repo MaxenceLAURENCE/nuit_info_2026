@@ -29,3 +29,15 @@
 5. `playwright test`
 6. Workflow Toyota (3 lignes) → Quality Gate SonarCloud vert obligatoire avant merge
 7. Merge sur `main` → déploiement automatique GitHub Pages
+
+## Lancer le projet
+Prérequis : Node.js 24.
+
+```bash
+npm install
+npx playwright install chromium   # une seule fois
+npm run dev                       # serveur de développement
+npm run check                     # typecheck, lint, couverture, build, E2E
+```
+
+Répartition des tâches : [TODO.md](./TODO.md).
