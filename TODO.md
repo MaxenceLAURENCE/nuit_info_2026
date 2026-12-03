@@ -7,7 +7,7 @@ Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 - [x] Squelette : Vite, TypeScript, ESLint, Vitest, Playwright
 - [x] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
 - [x] Événements de la traversée : `src/traversee/`
-- [ ] Quiz « pause en famille » : `src/quiz/`
+- [x] Quiz « pause en famille » : `src/quiz/`
 - [ ] Démo
 
 Fichiers communs gérés par Enzo : `src/main.ts`, `src/app.ts`, `src/router.ts`, `src/dom.ts`, `index.html`.
