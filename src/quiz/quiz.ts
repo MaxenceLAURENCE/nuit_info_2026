@@ -68,10 +68,13 @@ function afficherQuestion(container: HTMLElement, question: Question): void {
   choix.className = 'quiz-choix';
   question.choix.forEach((texte, index) => {
     let marque = '';
+    let etatReponse = '';
     if (repondu && index === question.bonne) {
       marque = '✅ ';
+      etatReponse = 'juste';
     } else if (index === reponse) {
       marque = '❌ ';
+      etatReponse = 'faux';
     }
     const option = bouton(doc, marque + t(texte), () => {
       repondre(index);
@@ -79,6 +82,7 @@ function afficherQuestion(container: HTMLElement, question: Question): void {
       container.querySelector<HTMLElement>('.quiz-suite')?.focus();
     });
     option.disabled = repondu;
+    option.className = etatReponse;
     choix.append(option);
   });
   container.append(repere, titre, choix);

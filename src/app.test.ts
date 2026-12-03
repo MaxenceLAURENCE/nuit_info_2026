@@ -2,10 +2,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { routes, startApp } from './app';
 
 const html = `
+  <a class="skip-link" href="#app"></a>
   <button id="langue" data-fr="English" data-en="Français"></button>
   <p id="connexion"></p>
   <div id="bandeau"></div>
-  <main id="app"></main>`;
+  <main id="app" tabindex="-1"></main>`;
 
 describe('startApp', () => {
   beforeEach(() => {
@@ -31,6 +32,16 @@ describe('startApp', () => {
     button.click();
     expect(document.querySelector('h1')?.textContent).toContain('Musée');
     expect(button.textContent).toBe('English');
+  });
+
+  it('mène au contenu sans changer de page', () => {
+    window.location.hash = '';
+    startApp(window);
+
+    document.querySelector('a')?.click();
+
+    expect(document.activeElement?.id).toBe('app');
+    expect(window.location.hash).toBe('');
   });
 
   it('échoue si un élément manque', () => {

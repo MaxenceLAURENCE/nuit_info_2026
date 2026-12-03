@@ -315,8 +315,10 @@ nav a[aria-current='page'] {
   font-size: 0.92rem;
 }
 
-#bandeau:empty {
-  display: none;
+/* Au repos : aucune bande, mais la zone d’annonce reste en place. */
+#bandeau:has(p:empty) {
+  padding: 0;
+  border: 0;
 }
 
 #bandeau p {
@@ -642,8 +644,7 @@ footer p {
     width: 100%;
     padding-top: 0.35rem;
     border-top: 1px solid var(--bordure);
-    overflow-x: auto;
-    flex-wrap: nowrap;
+    justify-content: center;
   }
 
   nav a {
@@ -678,5 +679,26 @@ footer p {
 }
 
 .quiz-choix button {
+  justify-content: flex-start;
   text-align: left;
+}
+
+.quiz-choix button:disabled {
+  opacity: 1;
+  cursor: default;
+  border-color: var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.quiz-choix button.juste:disabled {
+  border-color: var(--succes-bord);
+  background: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+.quiz-choix button.faux:disabled {
+  border-color: var(--erreur-bord);
+  background: var(--erreur-fond);
+  color: var(--erreur-texte);
 }

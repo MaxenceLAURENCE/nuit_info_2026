@@ -40,12 +40,18 @@ export function startApp(win: Window): void {
   const toggle = required(doc, '#langue');
   const connexion = required(doc, '#connexion');
   const bandeau = required(doc, '#bandeau');
+  const evitement = required(doc, '.skip-link');
 
   translate(doc);
   const render = startRouter(win, container, routes);
   startConnectionStatus(win, connexion);
   startBandeau(win, bandeau);
 
+  // Le hash sert au routage : le lien d’évitement ne doit pas le modifier.
+  evitement.addEventListener('click', (event) => {
+    event.preventDefault();
+    container.focus();
+  });
   toggle.addEventListener('click', () => setLang(getLang() === 'fr' ? 'en' : 'fr'));
   win.addEventListener('langchange', () => {
     translate(doc);
