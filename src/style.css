@@ -50,3 +50,55 @@ main {
 #connexion:empty {
   display: none;
 }
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+#bandeau {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  background: var(--fond);
+}
+
+#bandeau p {
+  font-weight: bold;
+}
+
+#bandeau p:empty {
+  display: none;
+}
+
+body.tunnel {
+  --fond: #0b1020;
+  --texte: #f2f4ff;
+  --accent: #ffd966;
+  color-scheme: dark;
+}
+
+body.remous {
+  animation: remous 0.4s ease-in-out 6;
+}
+
+@keyframes remous {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.remous {
+    animation: none;
+  }
+}
