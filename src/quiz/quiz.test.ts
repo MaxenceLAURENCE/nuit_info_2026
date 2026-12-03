@@ -33,6 +33,7 @@ describe('renderQuiz', () => {
 
     expect(texte('[role=status]')).toContain('Bravo');
     expect(choix()[bonne(0)]?.textContent).toContain('✅');
+    expect(choix()[bonne(0)]?.className).toBe('juste');
     expect(choix().every((b) => b.disabled)).toBe(true);
     expect(document.activeElement).toBe(suite());
   });
@@ -44,6 +45,7 @@ describe('renderQuiz', () => {
 
     expect(texte('[role=status]')).toContain('Raté');
     expect(choix()[fausse]?.textContent).toContain('❌');
+    expect(choix()[fausse]?.className).toBe('faux');
     expect(choix()[bonne(0)]?.textContent).toContain('✅');
   });
 

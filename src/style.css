@@ -1,85 +1,116 @@
+/* ==========================================================================
+   Musée des réussites de l'Humanité (2006–2046)
+   Charte graphique globale — Modes clair & sombre, responsive, accessible
+   ========================================================================== */
+
 :root {
-  --fond: #ffffff;
-  --texte: #14213d;
+  color-scheme: light dark;
+
+  /* Palette claire : papier galerie & bleu Manche */
+  --fond: #f6f8fc;
+  --fond-gradient: radial-gradient(circle at 15% 0%, #e7eefc 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, #fdf5dc 0%, transparent 35%);
+  --surface: #ffffff;
+  --surface-alt: #eef2fa;
+  --surface-entete: rgba(255, 255, 255, 0.88);
+
+  --texte: #111c33;
+  --texte-secondaire: #475569;
+
   --accent: #1f47a8;
+  --accent-hover: #163580;
+  --accent-texte: #ffffff;
+  --accent-doux: rgba(31, 71, 168, 0.1);
+
+  --or: #c98a12;
+  --or-clair: #ffd966;
+
+  --bordure: rgba(17, 28, 51, 0.12);
+  --ombre-sm: 0 1px 3px rgba(17, 28, 51, 0.06), 0 1px 2px rgba(17, 28, 51, 0.04);
+  --ombre-md: 0 8px 24px rgba(17, 28, 51, 0.08), 0 2px 6px rgba(17, 28, 51, 0.04);
+
+  --alerte-fond: #fff4cf;
+  --alerte-texte: #4d3800;
+  --alerte-bord: #e6bd45;
+
+  --succes-fond: #e6f7ee;
+  --succes-texte: #0f5132;
+  --succes-bord: #6cc095;
+
+  --erreur-fond: #fde8e8;
+  --erreur-texte: #7f1d1d;
+  --erreur-bord: #f87171;
+
+  /* Typographie & rythmes */
+  --police: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --police-titre: Georgia, 'Times New Roman', ui-serif, serif;
+  --rayon-sm: 0.5rem;
+  --rayon-md: 0.875rem;
+  --rayon-lg: 1.25rem;
+  --rayon-pill: 9999px;
+  --largeur-max: 68rem;
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  background: var(--fond);
-  color: var(--texte);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0b1222;
+    --fond-gradient: radial-gradient(circle at 15% 0%, rgba(31, 71, 168, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(255, 217, 102, 0.08) 0%, transparent 35%);
+    --surface: #131d36;
+    --surface-alt: #1a2747;
+    --surface-entete: rgba(11, 18, 34, 0.88);
+
+    --texte: #f1f5f9;
+    --texte-secondaire: #cbd5e1;
+
+    --accent: #6b93ff;
+    --accent-hover: #8dadff;
+    --accent-texte: #0b1222;
+    --accent-doux: rgba(107, 147, 255, 0.16);
+
+    --or: #ffd966;
+    --or-clair: #ffd966;
+
+    --bordure: rgba(241, 245, 249, 0.14);
+    --ombre-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --ombre-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+    --alerte-fond: #332701;
+    --alerte-texte: #fde68a;
+    --alerte-bord: #d97706;
+
+    --succes-fond: #0f2e22;
+    --succes-texte: #86efac;
+    --succes-bord: #22c55e;
+
+    --erreur-fond: #3b1219;
+    --erreur-texte: #fecaca;
+    --erreur-bord: #ef4444;
+  }
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem;
-}
-
-nav a {
-  color: var(--accent);
-}
-
-nav a[aria-current='page'] {
-  font-weight: bold;
-}
-
-main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-#langue {
-  margin: 0 1rem;
-  padding: 0.4rem 0.8rem;
-  font: inherit;
-  cursor: pointer;
-}
-
-#connexion {
-  margin: 0.5rem 0 0;
-  padding: 0.5rem 1rem;
-  background: #ffd966;
-  color: #14213d;
-}
-
-#connexion:empty {
-  display: none;
-}
-
-button {
-  font: inherit;
-  padding: 0.4rem 0.8rem;
-  cursor: pointer;
-}
-
-#bandeau {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 1rem;
-  background: var(--fond);
-}
-
-#bandeau p {
-  font-weight: bold;
-}
-
-#bandeau p:empty {
-  display: none;
-}
-
+/* Mode sombre forcé lors du passage dans le tunnel sous la Manche */
 body.tunnel {
   --fond: #0b1020;
+  --fond-gradient: radial-gradient(circle at 15% 0%, rgba(31, 71, 168, 0.3) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(255, 217, 102, 0.1) 0%, transparent 35%);
+  --surface: #131d36;
+  --surface-alt: #1a2747;
+  --surface-entete: rgba(11, 16, 32, 0.9);
+
   --texte: #f2f4ff;
+  --texte-secondaire: #cbd5e1;
+
   --accent: #ffd966;
+  --accent-hover: #ffe58f;
+  --accent-texte: #0b1020;
+  --accent-doux: rgba(255, 217, 102, 0.16);
+
+  --bordure: rgba(242, 244, 255, 0.16);
+  --ombre-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --ombre-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+
   color-scheme: dark;
 }
 
@@ -97,9 +128,547 @@ body.remous {
   }
 }
 
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+  background-image: var(--fond-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement (accessibilité clavier) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--rayon-sm);
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--ombre-md);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   En-tête & Navigation
+   ========================================================================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface-entete);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.header-inner {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--texte);
+}
+
+.brand-logo {
+  border-radius: var(--rayon-sm);
+  box-shadow: var(--ombre-sm);
+  flex-shrink: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rayon-pill);
+  color: var(--texte-secondaire);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+nav a:hover {
+  background: var(--accent-doux);
+  color: var(--accent);
+}
+
+nav a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 600;
+  box-shadow: var(--ombre-sm);
+}
+
+#langue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pill);
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--ombre-sm);
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+#langue:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+#langue:active {
+  transform: scale(0.97);
+}
+
+/* Bannière d'état de connexion / hors-ligne */
+#connexion {
+  margin: 0;
+  padding: 0.55rem 1.25rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  border-top: 1px solid var(--alerte-bord);
+}
+
+#connexion[data-etat='restored'] {
+  background: var(--succes-fond);
+  color: var(--succes-texte);
+  border-top-color: var(--succes-bord);
+}
+
+#connexion:empty {
+  display: none;
+}
+
+/* Bandeau d'événements de la traversée */
+#bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--bordure);
+  font-size: 0.92rem;
+}
+
+/* Au repos : aucune bande, mais la zone d’annonce reste en place. */
+#bandeau:has(p:empty) {
+  padding: 0;
+  border: 0;
+}
+
+#bandeau p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+#bandeau p:empty {
+  display: none;
+}
+
+#bandeau a {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+#bandeau button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pill);
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Contenu principal
+   ========================================================================== */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 3.5rem;
+  animation: fadeSlideIn 260ms ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typographie des pages */
+main h1 {
+  margin: 0 0 1.25rem;
+  font-family: var(--police-titre);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--texte);
+}
+
+main h1::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 0.25rem;
+  margin-top: 0.65rem;
+  border-radius: var(--rayon-pill);
+  background: linear-gradient(90deg, var(--accent), var(--or-clair));
+}
+
+main h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--police-titre);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--texte);
+}
+
+main h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+main p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+  color: var(--texte-secondaire);
+}
+
+main ul,
+main ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+  max-width: 68ch;
+}
+
+main li {
+  margin-bottom: 0.45rem;
+}
+
+main a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+main a:hover {
+  color: var(--accent-hover);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--or);
+  border-radius: 0 var(--rayon-sm) var(--rayon-sm) 0;
+  background: var(--surface-alt);
+  color: var(--texte);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Composants réutilisables (Salles, Visite, Traversée, Quiz)
+   ========================================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.card,
+article.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-md);
+  background: var(--surface);
+  box-shadow: var(--ombre-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-md);
+  border-color: var(--accent);
+}
+
+.badge,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--rayon-pill);
+  background: var(--accent-doux);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Boutons & actions */
+main button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--rayon-sm);
+  background: var(--accent);
+  color: var(--accent-texte);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--ombre-sm);
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+main button:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: var(--ombre-md);
+}
+
+main button:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+main button:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+/* Barre de progression (Visite guidée / Traversée) */
+progress {
+  width: 100%;
+  height: 0.65rem;
+  border: none;
+  border-radius: var(--rayon-pill);
+  background: var(--surface-alt);
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--surface-alt);
+  border-radius: var(--rayon-pill);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent), var(--or-clair));
+  border-radius: var(--rayon-pill);
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent), var(--or-clair));
+  border-radius: var(--rayon-pill);
+}
+
+/* Quiz & formulaires */
+fieldset {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-md);
+  background: var(--surface);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+input[type='text'],
+input[type='search'],
+select,
+textarea {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-sm);
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.alert {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--alerte-bord);
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  font-weight: 500;
+}
+
+.alert-success {
+  border-color: var(--succes-bord);
+  background: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+.alert-error {
+  border-color: var(--erreur-bord);
+  background: var(--erreur-fond);
+  color: var(--erreur-texte);
+}
+
+/* ==========================================================================
+   Pied de page
+   ========================================================================== */
+
+footer {
+  border-top: 1px solid var(--bordure);
+  background: var(--surface);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texte-secondaire);
+}
+
+/* ==========================================================================
+   Responsive & Accessibilité mouvement réduit
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0.65rem 1rem;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--bordure);
+    justify-content: center;
+  }
+
+  nav a {
+    white-space: nowrap;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  main {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body.remous {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -110,5 +679,26 @@ body.remous {
 }
 
 .quiz-choix button {
+  justify-content: flex-start;
   text-align: left;
+}
+
+.quiz-choix button:disabled {
+  opacity: 1;
+  cursor: default;
+  border-color: var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.quiz-choix button.juste:disabled {
+  border-color: var(--succes-bord);
+  background: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+.quiz-choix button.faux:disabled {
+  border-color: var(--erreur-bord);
+  background: var(--erreur-fond);
+  color: var(--erreur-texte);
 }
