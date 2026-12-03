@@ -670,3 +670,13 @@ footer p {
     transition-duration: 0.01ms !important;
   }
 }
+
+.quiz-choix {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 30rem;
+}
+
+.quiz-choix button {
+  text-align: left;
+}
