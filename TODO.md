@@ -2,7 +2,7 @@
 
 Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 
-## Enzo (Claude)
+## Enzo
 
 - [x] Squelette : Vite, TypeScript, ESLint, Vitest, Playwright
 - [ ] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
@@ -12,7 +12,7 @@ Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 
 Fichiers communs gérés par Enzo : `src/main.ts`, `src/app.ts`, `src/router.ts`, `src/dom.ts`, `index.html`.
 
-## Maxence (Gemini)
+## Maxence
 
 - [ ] CI des Pull Requests, workflow Toyota, SonarCloud, protection de `main`, déploiement Pages : `.github/`
 - [ ] Salles thématiques et fiches : `src/salles/`
