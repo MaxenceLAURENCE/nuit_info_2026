@@ -8,7 +8,7 @@ Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 - [x] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
 - [x] Événements de la traversée : `src/traversee/`
 - [x] Quiz « pause en famille » : `src/quiz/`
-- [ ] Démo
+- [x] Démo : scénario dans `DEMO.md`
 
 Fichiers communs gérés par Enzo : `src/main.ts`, `src/app.ts`, `src/router.ts`, `src/dom.ts`, `index.html`.
 

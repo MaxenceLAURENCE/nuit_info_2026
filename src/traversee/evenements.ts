@@ -2,7 +2,9 @@ import { getLang, setLang, type Lang, type Texte } from '../i18n/i18n';
 
 export interface Etape {
   message: Texte;
-  sombre?: boolean;
+  // Position du train entre Calais (0) et Folkestone (100).
+  trajet: number;
+  ombre?: boolean;
   secousse?: boolean;
   pause?: boolean;
   langue?: Lang;
@@ -10,6 +12,7 @@ export interface Etape {
 
 export const etapes: Etape[] = [
   {
+    trajet: 25,
     secousse: true,
     message: {
       fr: '🌊 Remous sous la Manche : accrochez-vous !',
@@ -17,14 +20,16 @@ export const etapes: Etape[] = [
     },
   },
   {
-    sombre: true,
+    trajet: 60,
+    ombre: true,
     message: {
-      fr: '🌑 Passage dans le tunnel : l’écran passe en mode sombre.',
-      en: '🌑 Entering the tunnel: the screen switches to dark mode.',
+      fr: '🌑 Passage dans le tunnel : l’ombre tombe sur le musée.',
+      en: '🌑 Entering the tunnel: a shadow falls over the museum.',
     },
   },
   {
-    sombre: true,
+    trajet: 100,
+    ombre: true,
     langue: 'en',
     message: {
       fr: '🇬🇧 Contrôle britannique : le musée passe en anglais.',
@@ -32,6 +37,7 @@ export const etapes: Etape[] = [
     },
   },
   {
+    trajet: 0,
     langue: 'fr',
     message: {
       fr: '🇫🇷 Retour côté français : le musée repasse en français.',
@@ -39,6 +45,7 @@ export const etapes: Etape[] = [
     },
   },
   {
+    trajet: 0,
     pause: true,
     message: {
       fr: '🎲 Pause en famille : un quiz pour passer le temps ?',
@@ -52,6 +59,7 @@ export const DUREE_ETAPE = 12000;
 let position = -1;
 let langueInitiale: Lang = 'fr';
 let minuteur: number | undefined;
+let dureeEtape = DUREE_ETAPE;
 
 export function etapeCourante(): Etape | undefined {
   return etapes[position];
@@ -72,12 +80,13 @@ function prevenir(): void {
   window.dispatchEvent(new Event('traverseechange'));
 }
 
-function aller(suivante: number, duree: number): void {
-  position = suivante;
+function aller(cible: number): void {
+  window.clearTimeout(minuteur);
+  position = cible;
   utiliserLangue(etapeCourante()?.langue ?? langueInitiale);
   prevenir();
   if (position < etapes.length - 1) {
-    minuteur = window.setTimeout(() => aller(position + 1, duree), duree);
+    minuteur = window.setTimeout(() => aller(position + 1), dureeEtape);
   }
 }
 
@@ -94,5 +103,13 @@ export function arreter(): void {
 export function demarrer(duree = DUREE_ETAPE): void {
   arreter();
   langueInitiale = getLang();
-  aller(0, duree);
+  dureeEtape = duree;
+  aller(0);
+}
+
+// Passe à l’événement suivant sans attendre, pour une démonstration.
+export function avancer(): void {
+  if (position >= 0 && position < etapes.length - 1) {
+    aller(position + 1);
+  }
 }

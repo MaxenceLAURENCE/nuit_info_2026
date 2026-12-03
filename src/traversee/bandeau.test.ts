@@ -7,7 +7,9 @@ describe('bandeau de traversée', () => {
   let bandeau: HTMLElement;
   const message = () => bandeau.querySelector('p')?.textContent;
   const quiz = () => bandeau.querySelector('a') as HTMLAnchorElement;
-  const stop = () => bandeau.querySelector('button') as HTMLButtonElement;
+  const stop = () => bandeau.querySelector('.arret') as HTMLButtonElement;
+  const suivant = () => bandeau.querySelector('.suivant') as HTMLButtonElement;
+  const train = () => bandeau.querySelector('.train') as HTMLElement;
 
   beforeEach(() => {
     localStorage.clear();
@@ -42,6 +44,23 @@ describe('bandeau de traversée', () => {
     vi.advanceTimersByTime(20);
     expect(document.body.classList.contains('tunnel')).toBe(false);
     expect(quiz().hidden).toBe(false);
+  });
+
+  it('fait rouler le train à l’aller puis au retour', () => {
+    demarrer(10);
+    expect(train().style.left).toBe('25%');
+    expect(train().classList.contains('aller')).toBe(true);
+
+    suivant().click();
+    suivant().click();
+    expect(train().style.left).toBe('100%');
+
+    suivant().click();
+    expect(train().style.left).toBe('0%');
+    expect(train().classList.contains('aller')).toBe(false);
+
+    suivant().click();
+    expect(suivant().hidden).toBe(true);
   });
 
   it('suit un changement de langue manuel', () => {

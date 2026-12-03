@@ -90,28 +90,23 @@
   }
 }
 
-/* Mode sombre forcé lors du passage dans le tunnel sous la Manche */
-body.tunnel {
-  --fond: #0b1020;
-  --fond-gradient: radial-gradient(circle at 15% 0%, rgba(31, 71, 168, 0.3) 0%, transparent 45%),
-    radial-gradient(circle at 90% 10%, rgba(255, 217, 102, 0.1) 0%, transparent 35%);
-  --surface: #131d36;
-  --surface-alt: #1a2747;
-  --surface-entete: rgba(11, 16, 32, 0.9);
+/* Passage dans le tunnel : une ombre glisse sur la page, sans changer de thème */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgb(4 8 20 / 32%) 35%, rgb(4 8 20 / 62%) 100%);
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity 600ms ease, transform 0s linear 600ms;
+}
 
-  --texte: #f2f4ff;
-  --texte-secondaire: #cbd5e1;
-
-  --accent: #ffd966;
-  --accent-hover: #ffe58f;
-  --accent-texte: #0b1020;
-  --accent-doux: rgba(255, 217, 102, 0.16);
-
-  --bordure: rgba(242, 244, 255, 0.16);
-  --ombre-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --ombre-md: 0 10px 28px rgba(0, 0, 0, 0.5);
-
-  color-scheme: dark;
+body.tunnel::after {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 1.2s ease-out, opacity 400ms ease;
 }
 
 body.remous {
@@ -701,4 +696,41 @@ footer p {
   border-color: var(--erreur-bord);
   background: var(--erreur-fond);
   color: var(--erreur-texte);
+}
+
+.trajet {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-basis: 100%;
+  max-width: 28rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.trajet[hidden] {
+  display: none;
+}
+
+.voie {
+  position: relative;
+  flex: 1;
+  height: 0.25rem;
+  margin: 0 0.75rem;
+  border-radius: var(--rayon-pill);
+  background: var(--accent);
+}
+
+.train {
+  position: absolute;
+  bottom: -0.35rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  translate: -50% 0;
+  transition: left 2.5s ease-in-out;
+}
+
+.train.aller {
+  scale: -1 1;
 }
