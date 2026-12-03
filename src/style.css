@@ -32,3 +32,21 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+
+#langue {
+  margin: 0 1rem;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+#connexion {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1rem;
+  background: #ffd966;
+  color: #14213d;
+}
+
+#connexion:empty {
+  display: none;
+}

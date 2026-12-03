@@ -4,17 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Musée des réussites de l'Humanité, de 2006 à 2046" />
+    <meta name="theme-color" content="#1f47a8" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Musée des réussites de l'Humanité</title>
   </head>
   <body>
     <header>
       <nav aria-label="Navigation principale">
-        <a href="#/">Accueil</a>
-        <a href="#/salles">Salles</a>
-        <a href="#/visite">Visite guidée</a>
-        <a href="#/traversee">Traversée</a>
-        <a href="#/quiz">Quiz</a>
+        <a href="#/" data-fr="Accueil" data-en="Home">Accueil</a>
+        <a href="#/salles" data-fr="Salles" data-en="Rooms">Salles</a>
+        <a href="#/visite" data-fr="Visite guidée" data-en="Guided tour">Visite guidée</a>
+        <a href="#/traversee" data-fr="Traversée" data-en="Crossing">Traversée</a>
+        <a href="#/quiz" data-fr="Quiz" data-en="Quiz">Quiz</a>
       </nav>
+      <button id="langue" type="button" data-fr="English" data-en="Français">English</button>
+      <p id="connexion" role="status"></p>
     </header>
     <main id="app"></main>
     <script type="module" src="/src/main.ts"></script>

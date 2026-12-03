@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 describe('main', () => {
   it('démarre l’application', async () => {
-    document.body.innerHTML = '<main id="app"></main>';
+    document.body.innerHTML = '<button id="langue"></button><p id="connexion"></p><main id="app"></main>';
 
     await import('./main');
 
