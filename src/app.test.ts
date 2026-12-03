@@ -1,16 +1,37 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { routes, startApp } from './app';
 
-describe('startApp', () => {
-  it('affiche l’accueil dans #app', () => {
-    document.body.innerHTML = '<main id="app"></main>';
+const html = `
+  <button id="langue" data-fr="English" data-en="Français"></button>
+  <p id="connexion"></p>
+  <main id="app"></main>`;
 
+describe('startApp', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.body.innerHTML = html;
+  });
+
+  it('affiche l’accueil dans #app', () => {
     startApp(window);
 
     expect(document.querySelector('h1')?.textContent).toContain('Musée');
   });
 
-  it('échoue sans #app', () => {
+  it('bascule de langue avec le bouton', () => {
+    startApp(window);
+    const button = document.querySelector('button') as HTMLButtonElement;
+
+    button.click();
+    expect(document.querySelector('h1')?.textContent).toContain('Museum');
+    expect(button.textContent).toBe('Français');
+
+    button.click();
+    expect(document.querySelector('h1')?.textContent).toContain('Musée');
+    expect(button.textContent).toBe('English');
+  });
+
+  it('échoue si un élément manque', () => {
     document.body.innerHTML = '';
 
     expect(() => startApp(window)).toThrow('#app');

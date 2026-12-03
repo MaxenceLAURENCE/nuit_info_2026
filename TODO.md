@@ -5,7 +5,7 @@ Règle : ne pas modifier les fichiers de l'autre sans lui demander.
 ## Enzo
 
 - [x] Squelette : Vite, TypeScript, ESLint, Vitest, Playwright
-- [ ] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
+- [x] Mode hors connexion (PWA) et bascule FR/EN : `src/i18n/`, `src/traversee/`
 - [ ] Événements de la traversée : `src/traversee/`
 - [ ] Quiz « pause en famille » : `src/quiz/`
 - [ ] Démo
@@ -21,3 +21,13 @@ Fichiers communs gérés par Enzo : `src/main.ts`, `src/app.ts`, `src/router.ts`
 - [ ] Accessibilité
 
 Fichier partagé : `src/style.css` (ajouter ses règles à la fin, ou créer un CSS dans son dossier).
+
+## Textes bilingues et hors connexion
+
+Écrire chaque texte avec `t` (`src/i18n/i18n.ts`), à côté du code qui l'utilise :
+
+```ts
+renderTitle(container, t({ fr: 'Salles thématiques', en: 'Themed rooms' }));
+```
+
+La page est redessinée au changement de langue. Placer les images dans `public/` ou `src/` : un lien vers un site externe ne marchera pas hors connexion.

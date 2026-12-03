@@ -7,7 +7,7 @@ export function resolveRoute(hash: string, routes: Routes): string {
   return Object.hasOwn(routes, path) ? path : '/';
 }
 
-export function startRouter(win: Window, container: HTMLElement, routes: Routes): void {
+export function startRouter(win: Window, container: HTMLElement, routes: Routes): () => void {
   const render = (): void => {
     const path = resolveRoute(win.location.hash, routes);
     (routes[path] as Page)(container);
@@ -23,4 +23,5 @@ export function startRouter(win: Window, container: HTMLElement, routes: Routes)
 
   win.addEventListener('hashchange', render);
   render();
+  return render;
 }
