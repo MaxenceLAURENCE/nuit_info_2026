@@ -17,43 +17,43 @@ const recit: Texte[] = [
   },
 ];
 
-const portes: { href: string; icone: string; titre: Texte; description: Texte }[] = [
-  {
-    href: '#/salles',
-    icone: '🏛️',
-    titre: { fr: 'Salles thématiques', en: 'Themed rooms' },
-    description: {
-      fr: 'Parcourez les réussites de l’Humanité, salle par salle.',
-      en: 'Explore Human achievements, room by room.',
-    },
-  },
-  {
-    href: '#/visite',
-    icone: '🧭',
-    titre: { fr: 'Visite guidée', en: 'Guided tour' },
-    description: {
-      fr: 'Laissez-vous guider d’une réussite à l’autre.',
-      en: 'Let us guide you from one achievement to the next.',
-    },
-  },
-  {
-    href: '#/traversee',
-    icone: '🚆',
-    titre: { fr: 'Traversée sous la Manche', en: 'Channel Crossing' },
-    description: {
-      fr: 'Le musée vous accompagne à bord du Shuttle, même sans réseau.',
-      en: 'The museum travels with you on board the Shuttle, even offline.',
-    },
-  },
-  {
-    href: '#/quiz',
-    icone: '🎲',
-    titre: { fr: 'Pause en famille', en: 'Family Break' },
-    description: {
-      fr: 'Un quiz pour démêler les réussites réelles du futur imaginé.',
-      en: 'A quiz mixing real achievements and an imagined future.',
-    },
-  },
+const creerPorte = (
+  href: string,
+  icone: string,
+  titre: [string, string],
+  description: [string, string],
+) => ({
+  href,
+  icone,
+  titre: { fr: titre[0], en: titre[1] },
+  description: { fr: description[0], en: description[1] },
+});
+
+const portes = [
+  creerPorte(
+    '#/salles',
+    '🏛️',
+    ['Salles thématiques', 'Themed rooms'],
+    ['Parcourez les réussites de l’Humanité, salle par salle.', 'Explore Human achievements, room by room.'],
+  ),
+  creerPorte(
+    '#/visite',
+    '🧭',
+    ['Visite guidée', 'Guided tour'],
+    ['Laissez-vous guider d’une réussite à l’autre.', 'Let us guide you from one achievement to the next.'],
+  ),
+  creerPorte(
+    '#/traversee',
+    '🚆',
+    ['Traversée sous la Manche', 'Channel Crossing'],
+    ['Le musée vous accompagne à bord du Shuttle, même sans réseau.', 'The museum travels with you on board the Shuttle, even offline.'],
+  ),
+  creerPorte(
+    '#/quiz',
+    '🎲',
+    ['Pause en famille', 'Family Break'],
+    ['Un quiz pour démêler les réussites réelles du futur imaginé.', 'A quiz mixing real achievements and an imagined future.'],
+  ),
 ];
 
 export const renderAccueil: Page = (container) => {
