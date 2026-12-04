@@ -9,7 +9,7 @@ test('le musée reste utilisable hors connexion', async ({ page, context }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Musée');
   await expect(page.getByRole('status')).toContainText('hors connexion');
-  await page.getByRole('link', { name: 'Quiz' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Quiz' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pause en famille');
 });
 
@@ -19,5 +19,5 @@ test('la langue choisie est conservée', async ({ page }) => {
   await page.reload();
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Museum of Human Achievements');
-  await expect(page.getByRole('link', { name: 'Rooms' })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Rooms' })).toBeVisible();
 });

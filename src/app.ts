@@ -1,5 +1,5 @@
-import { renderTitle } from './dom';
-import { applyTranslations, getLang, setLang, t, type Texte } from './i18n/i18n';
+import { nomDuMusee, renderAccueil } from './accueil/accueil';
+import { applyTranslations, getLang, setLang, t } from './i18n/i18n';
 import { renderQuiz } from './quiz/quiz';
 import { startRouter, type Routes } from './router';
 import { renderSalles } from './salles/salles';
@@ -8,13 +8,8 @@ import { startConnectionStatus } from './traversee/connexion';
 import { renderTraversee } from './traversee/traversee';
 import { renderVisite } from './visite/visite';
 
-const nomDuMusee: Texte = {
-  fr: 'Musée des réussites de l’Humanité',
-  en: 'Museum of Human Achievements',
-};
-
 export const routes: Routes = {
-  '/': (container) => renderTitle(container, t(nomDuMusee)),
+  '/': renderAccueil,
   '/salles': renderSalles,
   '/visite': renderVisite,
   '/traversee': renderTraversee,

@@ -734,3 +734,26 @@ footer p {
 .train.aller {
   scale: -1 1;
 }
+
+/* Accueil : portes d’entrée du musée */
+.grid.portes {
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+}
+
+main a.porte {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+main a.porte h2 {
+  margin: 0;
+}
+
+main a.porte p {
+  margin: 0;
+}
+
+.porte-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
