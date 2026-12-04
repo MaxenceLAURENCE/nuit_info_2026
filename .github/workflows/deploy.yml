@@ -32,6 +32,9 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      - name: Tester avant de publier
+        run: npm run coverage
+
       - name: Construire l'application (Vite)
         run: npm run build
 

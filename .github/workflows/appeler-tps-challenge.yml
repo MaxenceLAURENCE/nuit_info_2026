@@ -12,6 +12,6 @@ jobs:
     with:
       team-name: "Claude is geminiing"
       identity-hash: "024039968bd4281bb58e7efebc4135f9343c832f2775b499f1889c43c59479e2"
-      sonar-org: "49466748329c637f110a8c24c42562fc1d5f5a45"
+      sonar-org: "maxencelaurence"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
