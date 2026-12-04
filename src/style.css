@@ -1073,7 +1073,6 @@ main .entree .seuil button {
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: thin;
   /* Le doigt fait défiler de haut en bas et tourne de côté. */
   touch-action: pan-y;
   user-select: none;
@@ -1144,8 +1143,15 @@ main .entree .seuil button {
   pointer-events: auto;
 }
 
+/*
+ * Les plans du couloir sont immenses : on les peint en aplats et en bandes.
+ * Des dégradés à cette taille saturent la mémoire graphique, et des morceaux
+ * du décor restent noirs. La pénombre des travées lointaines est donc mêlée
+ * directement aux couleurs.
+ */
 .monde > * {
   --z: calc(var(--travee) * (var(--marche) - var(--rang) + 0.5) + var(--p));
+  --voile: calc(var(--ombre, 0) * 100%);
   position: absolute;
   top: calc((50cqh - var(--h)) / 2);
   left: calc((50cqw - var(--l)) / 2);
@@ -1162,16 +1168,6 @@ main .entree .seuil button {
 
 .teinte-3 {
   --mur: #24305a;
-}
-
-/*
- * Les plans du couloir sont immenses : on les peint en aplats et en bandes.
- * Des dégradés à cette taille saturent la mémoire graphique, et des morceaux
- * du décor restent noirs. La pénombre des travées lointaines est donc mêlée
- * directement aux couleurs.
- */
-.monde > * {
-  --voile: calc(var(--ombre, 0) * 100%);
 }
 
 .paroi::before,
@@ -1382,9 +1378,6 @@ main .entree .fond .oeuvre {
   top: 38%;
   width: 44%;
   height: 46%;
-}
-
-main .entree .fond .oeuvre {
   box-shadow: 0 1cqh 2cqh rgb(0 0 0 / 55%);
 }
 
