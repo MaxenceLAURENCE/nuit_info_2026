@@ -17,34 +17,43 @@ const recit: Texte[] = [
   },
 ];
 
-const portes: { href: string; icone: string; titre: Texte; description: Texte }[] = [
-  {
-    href: '#/frise',
-    icone: '🕰️',
-    titre: { fr: 'La frise 2006–2046', en: 'Timeline 2006–2046' },
-    description: {
-      fr: 'Quarante ans de réussites sur une seule ligne.',
-      en: 'Forty years of achievements on a single line.',
-    },
-  },
-  {
-    href: '#/traversee',
-    icone: '🏛️',
-    titre: { fr: 'Le musée', en: 'The museum' },
-    description: {
-      fr: 'Poussez la porte, parcourez les couloirs et vivez la traversée sous la Manche.',
-      en: 'Open the door, walk the corridors and live the Channel crossing.',
-    },
-  },
-  {
-    href: '#/quiz',
-    icone: '🎲',
-    titre: { fr: 'Pause en famille', en: 'Family Break' },
-    description: {
-      fr: 'Un quiz pour démêler les réussites réelles du futur imaginé.',
-      en: 'A quiz mixing real achievements and an imagined future.',
-    },
-  },
+const creerPorte = (
+  href: string,
+  icone: string,
+  titre: [string, string],
+  description: [string, string],
+) => ({
+  href,
+  icone,
+  titre: { fr: titre[0], en: titre[1] },
+  description: { fr: description[0], en: description[1] },
+});
+
+const portes = [
+  creerPorte(
+    '#/frise',
+    '🕰️',
+    ['La frise 2006–2046', 'Timeline 2006–2046'],
+    ['Quarante ans de réussites sur une seule ligne.', 'Forty years of achievements on a single line.'],
+  ),
+  creerPorte(
+    '#/traversee',
+    '🏛️',
+    ['Le musée', 'The museum'],
+    [
+      'Poussez la porte, parcourez les couloirs et vivez la traversée sous la Manche.',
+      'Open the door, walk the corridors and live the Channel crossing.',
+    ],
+  ),
+  creerPorte(
+    '#/quiz',
+    '🎲',
+    ['Pause en famille', 'Family Break'],
+    [
+      'Un quiz pour démêler les réussites réelles du futur imaginé.',
+      'A quiz mixing real achievements and an imagined future.',
+    ],
+  ),
 ];
 
 export const renderAccueil: Page = (container) => {
