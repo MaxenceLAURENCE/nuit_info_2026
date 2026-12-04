@@ -6,8 +6,6 @@ test('la navigation affiche chaque page', async ({ page }) => {
 
   const pages = [
     ['Frise', 'La frise 2006–2046'],
-    ['Salles', 'Salles thématiques'],
-    ['Visite guidée', 'Visite guidée'],
     ['Le musée', 'Le musée'],
     ['Quiz', 'Pause en famille'],
   ] as const;

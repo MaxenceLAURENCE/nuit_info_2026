@@ -1,0 +1,130 @@
+[
+  {
+    "annee": 2007,
+    "titre": { "fr": "L’ordinateur de poche", "en": "A computer in your pocket" },
+    "detail": {
+      "fr": "Présenté en janvier 2007, l’iPhone popularise le téléphone à écran tactile. En quelques années, des milliards de personnes ont dans leur poche une carte, un appareil photo et une bibliothèque.",
+      "en": "Unveiled in January 2007, the iPhone made the touchscreen phone popular. Within a few years, billions of people carried a map, a camera and a library in their pocket."
+    }
+  },
+  {
+    "annee": 2009,
+    "titre": { "fr": "À la chasse aux planètes", "en": "Hunting for planets" },
+    "detail": {
+      "fr": "Le télescope spatial Kepler est lancé pour guetter les infimes baisses de lumière des étoiles. Il a permis de découvrir des milliers de planètes autour d’autres soleils.",
+      "en": "The Kepler space telescope was launched to watch for tiny dips in starlight. It led to the discovery of thousands of planets around other suns."
+    }
+  },
+  {
+    "annee": 2011,
+    "titre": { "fr": "La peste bovine vaincue", "en": "Rinderpest defeated" },
+    "detail": {
+      "fr": "Cette maladie du bétail avait provoqué des famines pendant des siècles. En 2011, elle est déclarée éradiquée : c’est la deuxième maladie, après la variole, à disparaître grâce à l’action humaine.",
+      "en": "This cattle disease had caused famines for centuries. In 2011 it was declared eradicated: the second disease, after smallpox, wiped out by human action."
+    }
+  },
+  {
+    "annee": 2012,
+    "titre": { "fr": "Curiosity sur Mars", "en": "Curiosity on Mars" },
+    "detail": {
+      "fr": "Un laboratoire roulant de près d’une tonne est déposé sur Mars par une grue volante. Le robot Curiosity y a trouvé les traces d’un ancien lac qui aurait pu abriter la vie.",
+      "en": "A rolling laboratory weighing almost a tonne was lowered onto Mars by a flying crane. The Curiosity rover found traces of an ancient lake that could have supported life."
+    }
+  },
+  {
+    "annee": 2015,
+    "titre": { "fr": "Visage de Pluton", "en": "The face of Pluto" },
+    "detail": {
+      "fr": "Après plus de neuf ans de voyage, la sonde New Horizons survole Pluton. On découvre des montagnes de glace et une grande plaine en forme de cœur.",
+      "en": "After more than nine years of travel, the New Horizons probe flew past Pluto, revealing mountains of ice and a vast heart-shaped plain."
+    }
+  },
+  {
+    "annee": 2016,
+    "titre": { "fr": "Tour du monde solaire", "en": "Around the world on sunshine" },
+    "detail": {
+      "fr": "L’avion Solar Impulse 2, piloté par Bertrand Piccard et André Borschberg, boucle un tour du monde en plusieurs étapes sans une goutte de carburant.",
+      "en": "Solar Impulse 2, flown by Bertrand Piccard and André Borschberg, completed a round-the-world flight in stages without a drop of fuel."
+    }
+  },
+  {
+    "annee": 2019,
+    "titre": { "fr": "Un vaccin contre le paludisme", "en": "A malaria vaccine" },
+    "detail": {
+      "fr": "Des enfants du Malawi, puis du Ghana et du Kenya, reçoivent un premier vaccin contre le paludisme dans un programme pilote. Une avancée contre l’une des maladies les plus meurtrières pour les enfants.",
+      "en": "Children in Malawi, then Ghana and Kenya, received a first malaria vaccine in a pilot programme: a step against one of the deadliest diseases for children."
+    }
+  },
+  {
+    "annee": 2020,
+    "titre": { "fr": "La forme des protéines", "en": "The shape of proteins" },
+    "detail": {
+      "fr": "Le programme AlphaFold prédit avec une précision inédite la forme que prend une protéine. Ce qui demandait parfois des années de laboratoire aide désormais à concevoir des médicaments.",
+      "en": "The AlphaFold program predicted the shape a protein takes with unprecedented accuracy. What once took years in the lab now helps design medicines."
+    }
+  },
+  {
+    "annee": 2022,
+    "titre": { "fr": "Dévier un astéroïde", "en": "Moving an asteroid" },
+    "detail": {
+      "fr": "La sonde DART percute volontairement le petit astéroïde Dimorphos et modifie son orbite. Pour la première fois, l’humanité change la trajectoire d’un corps céleste.",
+      "en": "The DART probe deliberately crashed into the small asteroid Dimorphos and changed its orbit: the first time humanity altered the path of a celestial body."
+    }
+  },
+  {
+    "annee": 2022,
+    "titre": { "fr": "L’étincelle de la fusion", "en": "The spark of fusion" },
+    "detail": {
+      "fr": "En Californie, des lasers déclenchent une réaction de fusion qui libère plus d’énergie que celle reçue par la cible. Il reste beaucoup à faire avant d’en tirer de l’électricité.",
+      "en": "In California, lasers triggered a fusion reaction that released more energy than the target received. Much work remains before it can produce electricity."
+    }
+  },
+  {
+    "annee": 2023,
+    "titre": { "fr": "Au pôle Sud de la Lune", "en": "At the Moon’s south pole" },
+    "detail": {
+      "fr": "La mission indienne Chandrayaan-3 réussit à se poser près du pôle Sud de la Lune, une région où de la glace d’eau pourrait se cacher dans l’ombre.",
+      "en": "India’s Chandrayaan-3 mission landed near the Moon’s south pole, a region where water ice may hide in the shadows."
+    }
+  },
+  {
+    "annee": 2024,
+    "titre": { "fr": "Vacciner en routine", "en": "Routine protection" },
+    "detail": {
+      "fr": "Le Cameroun devient le premier pays à intégrer le vaccin contre le paludisme à la vaccination habituelle des jeunes enfants, bientôt suivi par d’autres.",
+      "en": "Cameroon became the first country to add the malaria vaccine to routine childhood immunisation, soon followed by others."
+    }
+  },
+  {
+    "annee": 2028,
+    "titre": { "fr": "L’eau tirée de l’air", "en": "Water from thin air" },
+    "detail": {
+      "fr": "Souvenir du futur : de grands filets et des panneaux discrets recueillent la brume et la rosée. Dans les villages secs, on remplit sa cruche à deux pas de chez soi.",
+      "en": "Memory from the future: large nets and discreet panels gather mist and dew. In dry villages, people fill their jugs a few steps from home."
+    }
+  },
+  {
+    "annee": 2032,
+    "titre": { "fr": "Les langues se comprennent", "en": "Every language understood" },
+    "detail": {
+      "fr": "Souvenir du futur : une oreillette traduit toutes les langues, y compris les plus rares. Loin de les effacer, elle donne envie de les apprendre.",
+      "en": "Memory from the future: an earpiece translates every language, even the rarest. Far from erasing them, it makes people want to learn them."
+    }
+  },
+  {
+    "annee": 2036,
+    "titre": { "fr": "Les déserts reverdissent", "en": "Deserts turn green" },
+    "detail": {
+      "fr": "Souvenir du futur : une ceinture d’arbres et de cultures traverse des terres que l’on croyait perdues. Les familles y reviennent vivre.",
+      "en": "Memory from the future: a belt of trees and crops crosses land once thought lost. Families come back to live there."
+    }
+  },
+  {
+    "annee": 2040,
+    "titre": { "fr": "Les trains du vent", "en": "Trains of the wind" },
+    "detail": {
+      "fr": "Souvenir du futur : des trains silencieux relient les continents avec l’énergie du vent et du soleil. La traversée devient une partie du voyage que l’on savoure.",
+      "en": "Memory from the future: silent trains link continents on wind and sunshine. The crossing becomes a part of the journey to enjoy."
+    }
+  }
+]

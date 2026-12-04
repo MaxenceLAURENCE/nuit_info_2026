@@ -42,11 +42,7 @@ describe('entrée du musée', () => {
 
     expect(entree.className).toBe('entree ouverte immediate');
     expect(entree.querySelector('h2')?.textContent).toBe('Welcome to the museum');
-    expect([...entree.querySelectorAll('a')].map((lien) => lien.getAttribute('href'))).toEqual([
-      '#/frise',
-      '#/salles',
-      '#/visite',
-      '#/quiz',
-    ]);
+    expect(entree.querySelectorAll('a')).toHaveLength(0);
+    expect(entree.querySelector('.couloirs')).not.toBeNull();
   });
 });

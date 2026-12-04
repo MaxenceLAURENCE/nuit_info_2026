@@ -37,7 +37,7 @@ test('le mode démo fait défiler les événements sans attendre', async ({ page
   await expect(page.getByRole('link', { name: 'Jouer au quiz' })).toBeVisible();
 });
 
-test('les portes du musée s’ouvrent sur ses espaces, même hors connexion', async ({ page, context }) => {
+test('les portes du musée s’ouvrent sur les couloirs, même hors connexion', async ({ page, context }) => {
   await page.goto('./#/traversee');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);
@@ -45,10 +45,34 @@ test('les portes du musée s’ouvrent sur ses espaces, même hors connexion', a
 
   const facade = page.getByRole('img', { name: /Façade du musée/ });
   await expect(facade).toHaveJSProperty('naturalWidth', 1408);
-  await expect(page.getByRole('link', { name: 'La frise' })).toBeHidden();
+  const couloirs = page.getByRole('region', { name: 'Couloirs du musée' });
+  await expect(couloirs).toBeHidden();
 
   await page.getByRole('button', { name: 'Entrer dans le musée' }).click();
-  await page.getByRole('link', { name: 'La frise' }).click();
+  await expect(couloirs).toBeVisible();
+  await expect(page.getByRole('dialog')).toBeHidden();
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('La frise 2006–2046');
+  await page.getByRole('button', { name: '2006 · Poussières de comète' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Stardust');
+  await page.getByRole('button', { name: 'Fermer' }).click();
+
+  // Glisser la souris fait tourner la tête, sans ouvrir de fiche.
+  const cadre = (await couloirs.boundingBox()) as { x: number; y: number; width: number; height: number };
+  const y = cadre.y + cadre.height / 2;
+  await page.mouse.move(cadre.x + cadre.width * 0.8, y);
+  await page.mouse.down();
+  await page.mouse.move(cadre.x + cadre.width * 0.2, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator('.monde')).toHaveAttribute('style', /--tour: 90deg/);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.getByRole('button', { name: '2007 · L’ordinateur de poche' }).click();
+  await expect(page.getByRole('dialog')).toContainText('iPhone');
+  await page.getByRole('button', { name: 'Fermer' }).click();
+  await couloirs.press('ArrowLeft');
+
+  await couloirs.hover();
+  await page.mouse.wheel(0, 20000);
+  await expect(page.getByText('Fin du musée')).toBeVisible();
+  await page.getByRole('button', { name: '2046 · Le musée ouvre' }).click();
+  await expect(page.getByRole('dialog')).toContainText('2046');
 });

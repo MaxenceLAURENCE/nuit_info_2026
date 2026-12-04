@@ -3,17 +3,13 @@ import { renderFrise } from './frise/frise';
 import { applyTranslations, getLang, setLang, t } from './i18n/i18n';
 import { renderQuiz } from './quiz/quiz';
 import { startRouter, type Routes } from './router';
-import { renderSalles } from './salles/salles';
 import { startBandeau } from './traversee/bandeau';
 import { startConnectionStatus } from './traversee/connexion';
 import { renderTraversee } from './traversee/traversee';
-import { renderVisite } from './visite/visite';
 
 export const routes: Routes = {
   '/': renderAccueil,
   '/frise': renderFrise,
-  '/salles': renderSalles,
-  '/visite': renderVisite,
   '/traversee': renderTraversee,
   '/quiz': renderQuiz,
 };

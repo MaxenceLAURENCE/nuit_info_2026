@@ -1,4 +1,5 @@
-import { t, type Texte } from '../i18n/i18n';
+import { creerCouloirs } from '../couloirs/couloirs';
+import { t } from '../i18n/i18n';
 
 // Le visiteur déjà entré le reste, même quand la page est redessinée.
 let entre = false;
@@ -6,13 +7,6 @@ let entre = false;
 export function ressortir(): void {
   entre = false;
 }
-
-const espaces: { href: string; nom: Texte }[] = [
-  { href: '#/frise', nom: { fr: 'La frise', en: 'The timeline' } },
-  { href: '#/salles', nom: { fr: 'Les salles', en: 'The rooms' } },
-  { href: '#/visite', nom: { fr: 'La visite guidée', en: 'The guided tour' } },
-  { href: '#/quiz', nom: { fr: 'Le quiz', en: 'The quiz' } },
-];
 
 function creer<K extends keyof HTMLElementTagNameMap>(
   doc: Document,
@@ -69,17 +63,20 @@ export function creerEntree(doc: Document): HTMLElement {
     '',
     t({ fr: 'Bienvenue au musée', en: 'Welcome to the museum' }),
   );
-  const liste = creer(doc, 'ul', '');
-  for (const espace of espaces) {
-    const lien = creer(doc, 'a', '', t(espace.nom));
-    lien.href = espace.href;
-    const ligne = creer(doc, 'li', '');
-    ligne.append(lien);
-    liste.append(ligne);
-  }
   const sortir = creer(doc, 'button', 'sortir', t({ fr: 'Ressortir', en: 'Step outside' }));
   sortir.type = 'button';
-  interieur.append(titre, liste, sortir);
+  const accueil = creer(doc, 'div', 'seuil');
+  const aide = creer(
+    doc,
+    'p',
+    'aide',
+    t({
+      fr: 'Molette : avancer · Glisser : tourner la tête · Clic sur une œuvre : son histoire',
+      en: 'Wheel: walk · Drag: look around · Click a work: read its story',
+    }),
+  );
+  accueil.append(titre, aide, sortir);
+  interieur.append(accueil, creerCouloirs(doc));
 
   entree.append(scene, commandes, interieur);
   // Déjà entré : on affiche l’intérieur sans rejouer l’animation.
@@ -89,7 +86,9 @@ export function creerEntree(doc: Document): HTMLElement {
   pousser.addEventListener('click', () => {
     entre = true;
     entree.classList.add('ouverte');
-    entree.focus();
+    entree.focus({ preventScroll: true });
+    // Absent de certains environnements de test.
+    entree.scrollIntoView?.({ behavior: 'smooth' });
   });
   sortir.addEventListener('click', () => {
     ressortir();

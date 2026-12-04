@@ -10,7 +10,7 @@
 | Temps | Action | Ce qu'on dit |
 |---|---|---|
 | 0:00 | Page d'accueil | « En 2046, nous avons visité un musée des réussites de l'Humanité. Le voici. » |
-| 0:20 | Menu : Salles, Visite guidée | Montrer les salles et la visite. |
+| 0:20 | Menu : Frise (molette), puis Le musée > `Entrer dans le musée` | Quarante ans de réussites, puis les couloirs et leurs récits. |
 | 1:00 | Bouton `English`, puis `Français` | Le musée est bilingue et mémorise le choix. |
 | 1:15 | `F12` > Network > `Offline`, puis recharger | Sous la Manche, le réseau coupe : le musée reste utilisable. |
 | 1:35 | Page Le musée > `Entrer dans le musée`, puis `Démarrer la traversée` | Le train part de Calais. |
@@ -22,6 +22,3 @@
 - Ancienne version affichée : `Ctrl+Maj+R`.
 - Traversée bloquée ou à refaire : `Arrêter la traversée`, puis la relancer.
 - Sans toucher à rien, les événements s'enchaînent toutes les 12 secondes.
-
-## À compléter
-La ligne « Salles, Visite guidée » dépend des contenus encore à écrire (#9, #10, #11).

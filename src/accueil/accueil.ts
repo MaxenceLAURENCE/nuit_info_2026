@@ -19,30 +19,21 @@ const recit: Texte[] = [
 
 const portes: { href: string; icone: string; titre: Texte; description: Texte }[] = [
   {
-    href: '#/salles',
-    icone: '🏛️',
-    titre: { fr: 'Salles thématiques', en: 'Themed rooms' },
+    href: '#/frise',
+    icone: '🕰️',
+    titre: { fr: 'La frise 2006–2046', en: 'Timeline 2006–2046' },
     description: {
-      fr: 'Parcourez les réussites de l’Humanité, salle par salle.',
-      en: 'Explore Human achievements, room by room.',
-    },
-  },
-  {
-    href: '#/visite',
-    icone: '🧭',
-    titre: { fr: 'Visite guidée', en: 'Guided tour' },
-    description: {
-      fr: 'Laissez-vous guider d’une réussite à l’autre.',
-      en: 'Let us guide you from one achievement to the next.',
+      fr: 'Quarante ans de réussites sur une seule ligne.',
+      en: 'Forty years of achievements on a single line.',
     },
   },
   {
     href: '#/traversee',
-    icone: '🚆',
-    titre: { fr: 'Traversée sous la Manche', en: 'Channel Crossing' },
+    icone: '🏛️',
+    titre: { fr: 'Le musée', en: 'The museum' },
     description: {
-      fr: 'Le musée vous accompagne à bord du Shuttle, même sans réseau.',
-      en: 'The museum travels with you on board the Shuttle, even offline.',
+      fr: 'Poussez la porte, parcourez les couloirs et vivez la traversée sous la Manche.',
+      en: 'Open the door, walk the corridors and live the Channel crossing.',
     },
   },
   {
