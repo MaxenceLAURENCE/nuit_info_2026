@@ -30,6 +30,7 @@ describe('renderFrise', () => {
     expect(annees).toEqual([...annees].sort((a, b) => a - b));
     expect(annees[0]).toBe(DEBUT);
     expect(annees.at(-1)).toBe(FIN);
+    expect(container.querySelector('h1')?.className).toBe('invisible');
   });
 
   it('signale ce qui est imaginé après aujourd’hui', () => {

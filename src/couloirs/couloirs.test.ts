@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { jalons } from '../frise/jalons';
+import { arreter, evenementCourant } from '../traversee/evenements';
 import { creerCouloirs, oeuvres, PAS, RECUL, TRAVEES } from './couloirs';
 
 // jsdom ne fait pas de mise en page : le défilement est une simple valeur.
@@ -17,6 +18,7 @@ function marcher(galerie: HTMLElement, travees: number): void {
 
 describe('couloirs du musée', () => {
   beforeEach(() => {
+    arreter();
     localStorage.clear();
     document.body.replaceChildren();
   });
@@ -32,6 +34,18 @@ describe('couloirs du musée', () => {
     expect(musee.querySelector('.fond .oeuvre-annee')?.textContent).toBe('2046');
     expect(musee.querySelector('.fond p')?.textContent).toBe('Fin du musée');
     expect(musee.querySelectorAll('.enseigne')).toHaveLength(3);
+  });
+
+  it('fait ressentir la traversée en marchant', () => {
+    const { galerie } = visiter();
+    marcher(galerie, 0);
+    expect(evenementCourant()).toBeUndefined();
+
+    marcher(galerie, 1);
+    expect(evenementCourant()).toBeUndefined();
+    marcher(galerie, 5);
+    expect(evenementCourant()).toBeDefined();
+    arreter();
   });
 
   it('ne montre la description qu’au clic, puis la referme', () => {

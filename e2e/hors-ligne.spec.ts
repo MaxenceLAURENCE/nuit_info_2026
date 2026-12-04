@@ -9,8 +9,8 @@ test('le musée reste utilisable hors connexion', async ({ page, context }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Musée');
   await expect(page.getByRole('status')).toContainText('hors connexion');
-  await page.getByRole('navigation').getByRole('link', { name: 'Quiz' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pause en famille');
+  await page.getByRole('navigation').getByRole('link', { name: 'Frise' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('La frise 2006–2046');
 });
 
 test('la langue choisie est conservée', async ({ page }) => {

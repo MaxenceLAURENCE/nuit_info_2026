@@ -12,6 +12,10 @@ describe('questions', () => {
     }
   });
 
+  it('sont vingt, toutes différentes', () => {
+    expect(new Set(questions.map((q) => q.question.fr)).size).toBe(20);
+  });
+
   it('couvrent la traversée, le réel et le futur', () => {
     expect(new Set(questions.map((q) => q.categorie))).toEqual(
       new Set(['traversee', 'reussite', 'futur']),

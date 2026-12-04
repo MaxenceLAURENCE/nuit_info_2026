@@ -1,6 +1,7 @@
 import { creerCouloirs } from '../couloirs/couloirs';
 import { creerElement as creer } from '../dom';
 import { t } from '../i18n/i18n';
+import { arreter } from '../traversee/evenements';
 
 // Le visiteur déjà entré le reste, même quand la page est redessinée.
 let entre = false;
@@ -46,26 +47,9 @@ export function creerEntree(doc: Document): HTMLElement {
   commandes.append(pousser);
 
   const interieur = creer(doc, 'div', 'interieur');
-  const titre = creer(
-    doc,
-    'h2',
-    '',
-    t({ fr: 'Bienvenue au musée', en: 'Welcome to the museum' }),
-  );
   const sortir = creer(doc, 'button', 'sortir', t({ fr: 'Ressortir', en: 'Step outside' }));
   sortir.type = 'button';
-  const accueil = creer(doc, 'div', 'seuil');
-  const aide = creer(
-    doc,
-    'p',
-    'aide',
-    t({
-      fr: 'Molette : avancer · Glisser : tourner la tête · Clic sur une œuvre : son histoire',
-      en: 'Wheel: walk · Drag: look around · Click a work: read its story',
-    }),
-  );
-  accueil.append(titre, aide, sortir);
-  interieur.append(accueil, creerCouloirs(doc));
+  interieur.append(creerCouloirs(doc), sortir);
 
   entree.append(scene, commandes, interieur);
   // Déjà entré : on affiche l’intérieur sans rejouer l’animation.
@@ -81,6 +65,8 @@ export function creerEntree(doc: Document): HTMLElement {
   });
   sortir.addEventListener('click', () => {
     ressortir();
+    // Dehors, la traversée ne se fait plus sentir.
+    arreter();
     entree.classList.remove('ouverte', 'immediate');
     pousser.focus();
   });
