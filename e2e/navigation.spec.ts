@@ -42,3 +42,16 @@ test('la molette fait avancer puis reculer la frise', async ({ page }) => {
   await page.mouse.wheel(0, -600);
   await expect.poll(position).toBe(0);
 });
+
+test('le pied de page présente l’équipe et ses liens', async ({ page }) => {
+  await page.goto('./');
+  const equipe = page.getByRole('contentinfo').getByRole('list', { name: 'Équipe' });
+
+  await expect(equipe).toContainText('Maxence Laurence');
+  await expect(equipe).toContainText('Enzo Ciuffa');
+  await expect(equipe.getByRole('link', { name: 'Enzo Ciuffa — GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/Fr0st16',
+  );
+  await expect(equipe.getByRole('link')).toHaveCount(4);
+});
