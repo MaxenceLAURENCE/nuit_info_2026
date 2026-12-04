@@ -10,9 +10,10 @@ describe('renderTraversee', () => {
     const container = document.createElement('div');
 
     renderTraversee(container);
-    expect(container.querySelector('h1')?.textContent).toBe('Traversée sous la Manche');
+    expect(container.querySelector('h1')?.textContent).toBe('Le musée');
+    expect(container.querySelector('.entree')).not.toBeNull();
 
-    container.querySelector('button')?.click();
+    container.querySelector<HTMLButtonElement>('.depart')?.click();
     expect(numeroEtape()).toBe(1);
   });
 });

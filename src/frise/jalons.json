@@ -1,0 +1,227 @@
+[
+  {
+    "annee": 2006,
+    "titre": {
+      "fr": "Poussières de comète",
+      "en": "Comet dust"
+    },
+    "texte": {
+      "fr": "La sonde Stardust rapporte sur Terre des grains d’une comète.",
+      "en": "The Stardust probe brings grains from a comet back to Earth."
+    },
+    "detail": {
+      "fr": "Lancée en 1999, la sonde Stardust a traversé la chevelure de la comète Wild 2 et piégé ses poussières dans un gel ultraléger. Sa capsule les a rapportées sur Terre : de la matière presque intacte depuis la naissance du Système solaire.",
+      "en": "Launched in 1999, the Stardust probe flew through the coma of comet Wild 2 and trapped its dust in an ultra-light gel. Its capsule brought it home: matter almost unchanged since the birth of the Solar System."
+    }
+  },
+  {
+    "annee": 2008,
+    "titre": {
+      "fr": "Le LHC démarre",
+      "en": "The LHC starts"
+    },
+    "texte": {
+      "fr": "Le plus grand accélérateur de particules du monde reçoit son premier faisceau.",
+      "en": "The world’s largest particle accelerator gets its first beam."
+    },
+    "detail": {
+      "fr": "Dans un anneau de 27 kilomètres, enfoui sous la frontière entre la France et la Suisse, des particules circulent presque à la vitesse de la lumière. Des milliers de scientifiques du monde entier y travaillent ensemble pour comprendre de quoi l’Univers est fait.",
+      "en": "In a 27-kilometre ring buried under the French-Swiss border, particles travel at almost the speed of light. Thousands of scientists from all over the world work there together to understand what the Universe is made of."
+    }
+  },
+  {
+    "annee": 2012,
+    "titre": {
+      "fr": "Boson de Higgs",
+      "en": "Higgs boson"
+    },
+    "texte": {
+      "fr": "Le CERN découvre une particule prédite depuis près de 50 ans.",
+      "en": "CERN finds a particle predicted almost 50 years earlier."
+    },
+    "detail": {
+      "fr": "Imaginé en 1964, le boson de Higgs restait introuvable. En juillet 2012, deux grandes expériences du CERN, ATLAS et CMS, annoncent l’avoir observé. Il confirme l’explication de l’origine de la masse des particules, et vaut un prix Nobel à François Englert et Peter Higgs.",
+      "en": "Imagined in 1964, the Higgs boson had never been seen. In July 2012, two large CERN experiments, ATLAS and CMS, announced they had observed it. It confirms how particles get their mass, and earned François Englert and Peter Higgs a Nobel Prize."
+    }
+  },
+  {
+    "annee": 2014,
+    "titre": {
+      "fr": "Sur une comète",
+      "en": "On a comet"
+    },
+    "texte": {
+      "fr": "Le robot Philae réussit le premier atterrissage en douceur sur une comète.",
+      "en": "The Philae lander makes the first soft landing on a comet."
+    },
+    "detail": {
+      "fr": "Après dix ans de voyage à bord de la sonde européenne Rosetta, Philae se pose sur la comète 67P. Il rebondit et finit à l’ombre, mais parvient à transmettre des mesures. Pour la première fois, un engin humain touche le sol d’une comète.",
+      "en": "After a ten-year journey aboard the European Rosetta probe, Philae landed on comet 67P. It bounced and ended up in the shade, yet still sent back measurements. For the first time, a human-made craft touched the surface of a comet."
+    }
+  },
+  {
+    "annee": 2015,
+    "titre": {
+      "fr": "Accord de Paris",
+      "en": "Paris Agreement"
+    },
+    "texte": {
+      "fr": "Les pays s’engagent ensemble à limiter le réchauffement climatique.",
+      "en": "Countries commit together to limiting global warming."
+    },
+    "detail": {
+      "fr": "Réunis près de Paris pour la COP21, presque tous les pays du monde adoptent un même texte. Ils visent un réchauffement bien inférieur à 2 °C, si possible limité à 1,5 °C, et s’engagent à revoir leurs efforts régulièrement.",
+      "en": "Meeting near Paris for COP21, almost every country in the world adopted a single text. They aim to keep warming well below 2 °C, if possible at 1.5 °C, and commit to reviewing their efforts regularly."
+    }
+  },
+  {
+    "annee": 2019,
+    "titre": {
+      "fr": "Image d’un trou noir",
+      "en": "A black hole seen"
+    },
+    "texte": {
+      "fr": "Des radiotélescopes du monde entier obtiennent la toute première image.",
+      "en": "Radio telescopes around the world capture the very first image."
+    },
+    "detail": {
+      "fr": "Un trou noir ne laisse échapper aucune lumière : on photographie son ombre. En reliant des radiotélescopes répartis sur la planète, l’équipe de l’Event Horizon Telescope montre celui de la galaxie M87, à environ 55 millions d’années-lumière.",
+      "en": "No light escapes a black hole, so what we picture is its shadow. By linking radio telescopes across the planet, the Event Horizon Telescope team showed the one in galaxy M87, about 55 million light-years away."
+    }
+  },
+  {
+    "annee": 2020,
+    "titre": {
+      "fr": "Afrique sans polio",
+      "en": "Polio-free Africa"
+    },
+    "texte": {
+      "fr": "La poliomyélite sauvage est déclarée éliminée du continent africain.",
+      "en": "Wild polio is declared eliminated from the African continent."
+    },
+    "detail": {
+      "fr": "La poliomyélite paralysait des dizaines de milliers d’enfants en Afrique. Après des années de campagnes de vaccination, souvent de porte à porte, l’Organisation mondiale de la santé déclare la région africaine libérée du virus sauvage.",
+      "en": "Polio used to paralyse tens of thousands of children in Africa. After years of vaccination campaigns, often door to door, the World Health Organization declared the African region free of the wild virus."
+    }
+  },
+  {
+    "annee": 2021,
+    "titre": {
+      "fr": "Télescope James Webb",
+      "en": "James Webb telescope"
+    },
+    "texte": {
+      "fr": "Un observatoire géant part regarder les premières galaxies.",
+      "en": "A giant observatory leaves to look at the first galaxies."
+    },
+    "detail": {
+      "fr": "Parti de Guyane à bord d’une fusée Ariane 5, le télescope James Webb déploie un miroir de 6,5 mètres à environ 1,5 million de kilomètres de la Terre. En observant l’infrarouge, il voit des galaxies très anciennes et analyse l’atmosphère de planètes lointaines.",
+      "en": "Launched from French Guiana on an Ariane 5 rocket, the James Webb telescope unfolded a 6.5-metre mirror about 1.5 million kilometres from Earth. Observing in infrared, it sees very ancient galaxies and studies the air of distant planets."
+    }
+  },
+  {
+    "annee": 2023,
+    "titre": {
+      "fr": "Les gènes réparés",
+      "en": "Repairing genes"
+    },
+    "texte": {
+      "fr": "Un premier traitement utilisant les « ciseaux » CRISPR est autorisé.",
+      "en": "The first treatment using CRISPR “gene scissors” is approved."
+    },
+    "detail": {
+      "fr": "CRISPR permet de couper l’ADN à un endroit précis, une découverte récompensée par le prix Nobel d’Emmanuelle Charpentier et Jennifer Doudna. En 2023, un premier traitement fondé sur cette technique est autorisé contre des maladies héréditaires du sang.",
+      "en": "CRISPR can cut DNA at a precise spot, a discovery that earned Emmanuelle Charpentier and Jennifer Doudna a Nobel Prize. In 2023, the first treatment based on it was approved against inherited blood disorders."
+    }
+  },
+  {
+    "annee": 2026,
+    "titre": {
+      "fr": "La haute mer protégée",
+      "en": "High seas protected"
+    },
+    "texte": {
+      "fr": "Un traité pour protéger la vie en haute mer entre en vigueur.",
+      "en": "A treaty to protect life in the high seas comes into force."
+    },
+    "detail": {
+      "fr": "La haute mer n’appartient à aucun pays et couvre près des deux tiers des océans. Le traité adopté en 2023, entré en vigueur en janvier 2026, permet d’y créer des aires protégées et d’étudier les effets des activités avant de les autoriser.",
+      "en": "The high seas belong to no country and cover nearly two thirds of the ocean. The treaty adopted in 2023, in force since January 2026, allows protected areas there and requires activities to be assessed before approval."
+    }
+  },
+  {
+    "annee": 2030,
+    "titre": {
+      "fr": "Personne sans alerte",
+      "en": "A warning for all"
+    },
+    "texte": {
+      "fr": "Chaque village du monde est prévenu avant les tempêtes.",
+      "en": "Every village in the world is warned before a storm."
+    },
+    "detail": {
+      "fr": "Souvenir du futur : satellites, balises et téléphones partagent leurs alertes. Même sans réseau, une sirène solaire prévient le village à temps, et chacun sait où se mettre à l’abri.",
+      "en": "Memory from the future: satellites, buoys and phones share their warnings. Even without a network, a solar siren alerts the village in time, and everyone knows where to take shelter."
+    }
+  },
+  {
+    "annee": 2034,
+    "titre": {
+      "fr": "Les toits nourriciers",
+      "en": "Roofs that feed"
+    },
+    "texte": {
+      "fr": "Sur les écoles, panneaux solaires et potagers partagent les toits.",
+      "en": "On schools, solar panels and vegetable gardens share the roofs."
+    },
+    "detail": {
+      "fr": "Souvenir du futur : les élèves récoltent des tomates sous des panneaux solaires qui leur font de l’ombre. L’école produit son électricité, rafraîchit ses classes et apprend aux enfants d’où vient leur repas.",
+      "en": "Memory from the future: pupils pick tomatoes under solar panels that give them shade. The school makes its own electricity, cools its classrooms and teaches children where their lunch comes from."
+    }
+  },
+  {
+    "annee": 2038,
+    "titre": {
+      "fr": "Les villes-forêts",
+      "en": "Forest cities"
+    },
+    "texte": {
+      "fr": "Des arbres dans chaque rue rafraîchissent les étés.",
+      "en": "Trees in every street keep summers cool."
+    },
+    "detail": {
+      "fr": "Souvenir du futur : le béton a reculé devant les arbres. L’été, les rues restent fraîches, les oiseaux sont revenus et l’on traverse la ville à pied sous les feuillages.",
+      "en": "Memory from the future: concrete has made way for trees. In summer the streets stay cool, birds have returned and you can walk across town under the leaves."
+    }
+  },
+  {
+    "annee": 2042,
+    "titre": {
+      "fr": "Méduses-robots",
+      "en": "Robot jellyfish"
+    },
+    "texte": {
+      "fr": "Des robots souples ramassent le plastique des océans sans blesser les poissons.",
+      "en": "Soft robots collect ocean plastic without harming fish."
+    },
+    "detail": {
+      "fr": "Souvenir du futur : inspirées des méduses, des milliers de robots souples dérivent avec les courants. Ils ramassent le plastique sans filet, laissent passer les poissons et rentrent au port se recharger au soleil.",
+      "en": "Memory from the future: inspired by jellyfish, thousands of soft robots drift with the currents. They gather plastic without nets, let fish swim past and return to harbour to recharge in the sun."
+    }
+  },
+  {
+    "annee": 2046,
+    "titre": {
+      "fr": "Le musée ouvre",
+      "en": "The museum opens"
+    },
+    "texte": {
+      "fr": "L’Humanité raconte quarante ans de réussites. La suite reste à écrire.",
+      "en": "Humanity tells forty years of achievements. The rest is yet to be written."
+    },
+    "detail": {
+      "fr": "Souvenir du futur : ce musée ouvre ses portes pour que personne n’oublie que ces réussites ont d’abord été des paris. La dernière salle est vide : elle attend les vôtres.",
+      "en": "Memory from the future: this museum opens so that no one forgets these achievements were first bold bets. The last room is empty: it is waiting for yours."
+    }
+  }
+]

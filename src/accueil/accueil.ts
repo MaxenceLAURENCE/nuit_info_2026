@@ -31,28 +31,28 @@ const creerPorte = (
 
 const portes = [
   creerPorte(
-    '#/salles',
-    '🏛️',
-    ['Salles thématiques', 'Themed rooms'],
-    ['Parcourez les réussites de l’Humanité, salle par salle.', 'Explore Human achievements, room by room.'],
-  ),
-  creerPorte(
-    '#/visite',
-    '🧭',
-    ['Visite guidée', 'Guided tour'],
-    ['Laissez-vous guider d’une réussite à l’autre.', 'Let us guide you from one achievement to the next.'],
+    '#/frise',
+    '🕰️',
+    ['La frise 2006–2046', 'Timeline 2006–2046'],
+    ['Quarante ans de réussites sur une seule ligne.', 'Forty years of achievements on a single line.'],
   ),
   creerPorte(
     '#/traversee',
-    '🚆',
-    ['Traversée sous la Manche', 'Channel Crossing'],
-    ['Le musée vous accompagne à bord du Shuttle, même sans réseau.', 'The museum travels with you on board the Shuttle, even offline.'],
+    '🏛️',
+    ['Le musée', 'The museum'],
+    [
+      'Poussez la porte, parcourez les couloirs et vivez la traversée sous la Manche.',
+      'Open the door, walk the corridors and live the Channel crossing.',
+    ],
   ),
   creerPorte(
     '#/quiz',
     '🎲',
     ['Pause en famille', 'Family Break'],
-    ['Un quiz pour démêler les réussites réelles du futur imaginé.', 'A quiz mixing real achievements and an imagined future.'],
+    [
+      'Un quiz pour démêler les réussites réelles du futur imaginé.',
+      'A quiz mixing real achievements and an imagined future.',
+    ],
   ),
 ];
 

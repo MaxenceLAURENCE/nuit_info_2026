@@ -737,7 +737,7 @@ footer p {
 
 /* Accueil : portes d’entrée du musée */
 .grid.portes {
-  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
 }
 
 main a.porte {
@@ -756,4 +756,701 @@ main a.porte p {
 .porte-icone {
   font-size: 2rem;
   line-height: 1;
+}
+
+/* Frise : un axe horizontal, des cartels de musée au-dessus et au-dessous */
+.frise {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  border-block: 1px solid var(--bordure);
+}
+
+.frise-piste {
+  --pas: 7rem;
+  position: relative;
+  width: calc(var(--duree) * var(--pas) + 15rem);
+  height: 30rem;
+}
+
+/* L’axe : plein jusqu’à aujourd’hui, en pointillés pour le futur. */
+.frise-piste::before,
+.frise-piste::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 3px;
+}
+
+.frise-piste::before {
+  left: 0;
+  width: calc(var(--present) * var(--pas) + 1rem);
+  background: var(--texte);
+}
+
+.frise-piste::after {
+  left: calc(var(--present) * var(--pas) + 1rem);
+  right: 0;
+  background: repeating-linear-gradient(90deg, var(--or) 0 0.6rem, transparent 0.6rem 1.1rem);
+}
+
+main .frise-piste ol {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+}
+
+main .jalon {
+  position: absolute;
+  left: calc(var(--annee) * var(--pas) + 1rem);
+  width: 13rem;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid var(--texte);
+  line-height: 1.4;
+}
+
+main .jalon.haut {
+  bottom: 50%;
+  padding-bottom: 1.5rem;
+}
+
+main .jalon.bas {
+  top: 50%;
+  padding-top: 1.5rem;
+}
+
+/* Le repère posé sur l’axe */
+.jalon::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--texte);
+  rotate: 45deg;
+}
+
+.jalon.haut::before {
+  bottom: -0.45rem;
+}
+
+.jalon.bas::before {
+  top: -0.3rem;
+}
+
+.jalon time {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+main .jalon h2 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+main .jalon p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Les souvenirs du futur sont moins nets. */
+main .jalon.futur {
+  border-left: 2px dashed var(--or);
+  font-style: italic;
+}
+
+.jalon.futur::before {
+  background: var(--fond);
+  border: 2px solid var(--or);
+}
+
+.jalon small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-secondaire);
+}
+
+/* Entrée du musée : la porte centrale de la photo (1408 x 768) s’ouvre */
+.entree {
+  position: relative;
+  width: calc(100vw - 1.25rem);
+  height: calc(100dvh - 6rem);
+  min-height: 28rem;
+  margin: 0 0 1.5rem calc(50% - 50vw + 0.625rem);
+  scroll-margin-top: 5rem;
+  overflow: clip;
+  container-type: size;
+  background: #120d08;
+}
+
+/* Sur petit écran, le menu tient sur plusieurs lignes. */
+@media (max-width: 640px) {
+  .entree {
+    height: calc(100dvh - 9rem);
+    scroll-margin-top: 8rem;
+  }
+}
+
+.entree .scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Couvre toute la zone sans déformer la photo. */
+  width: max(100cqw, 100cqh * 1408 / 768);
+  aspect-ratio: 1408 / 768;
+  translate: -50% -50%;
+  /* Centre de la porte : on avance vers elle. */
+  transform-origin: 50.39% 68%;
+  transition: scale 0.8s ease;
+}
+
+.scene > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.passage {
+  position: absolute;
+  left: 45.384%;
+  top: 49.87%;
+  width: 10.014%;
+  height: 36.33%;
+  overflow: hidden;
+  perspective: 28cqw;
+  /* Le hall éclairé, visible quand les battants s’écartent. */
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 55%, #ffe9b8 0%, #c98f45 35%, transparent 75%),
+    linear-gradient(#1c130a 0 60%, #5a3d20 72%, #2a1c0e);
+}
+
+.battant {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+.battant.gauche {
+  left: 0;
+  transform-origin: left center;
+}
+
+.battant.droit {
+  right: 0;
+  transform-origin: right center;
+}
+
+.battant img {
+  position: absolute;
+  top: -137.276%;
+  width: 1997.163%;
+  max-width: none;
+  height: 275.269%;
+}
+
+.battant.gauche img {
+  left: -906.383%;
+}
+
+.battant.droit img {
+  left: -1006.383%;
+}
+
+/* Une porte lourde : elle démarre lentement, puis on franchit le seuil. */
+.entree.ouverte .battant {
+  filter: brightness(0.5);
+  transition:
+    transform 2.6s cubic-bezier(0.6, 0.05, 0.3, 1),
+    filter 2.6s ease;
+}
+
+.entree.ouverte .battant.gauche {
+  transform: rotateY(86deg);
+}
+
+.entree.ouverte .battant.droit {
+  transform: rotateY(-86deg);
+}
+
+.entree.ouverte .scene {
+  scale: 4.5;
+  transition: scale 2.4s cubic-bezier(0.5, 0, 0.8, 0.6) 1.8s;
+}
+
+.entree .commandes {
+  position: absolute;
+  inset: auto 0 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+main .entree .commandes button {
+  border-color: #d9b668;
+  border-radius: 2px;
+  background: rgb(18 13 8 / 85%);
+  color: #f7ecd2;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.entree.ouverte .commandes {
+  visibility: hidden;
+}
+
+.entree .interieur {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1b120a;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.entree.ouverte .interieur {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 0.9s ease 3.4s,
+    visibility 0s 3.4s;
+}
+
+main .entree .seuil .aide {
+  margin: 0 auto;
+  color: #d9c8a0;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  main .entree .seuil .aide {
+    display: none;
+  }
+}
+
+.seuil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.9rem;
+  border-bottom: 2px solid #8d7445;
+}
+
+main .entree .seuil h2 {
+  margin: 0;
+  color: #f7ecd2;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+main .entree .seuil button {
+  padding: 0.25rem 0.75rem;
+  border-color: #8d7445;
+  background: transparent;
+  color: #d9c8a0;
+  font-weight: 400;
+}
+
+/* Couloirs en relief : de vrais murs, dans lesquels on avance en faisant défiler */
+.musee {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.couloirs {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Le doigt fait défiler de haut en bas et tourne de côté. */
+  touch-action: pan-y;
+  user-select: none;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.couloirs:active {
+  cursor: grabbing;
+}
+
+.vue {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow: clip;
+  container-type: size;
+  /* La pénombre au fond du couloir */
+  background: #120c07;
+}
+
+/*
+ * La scène est dessinée à demi-taille puis agrandie : quatre fois moins de
+ * pixels à peindre. En taille réelle, la mémoire graphique ne suit pas et des
+ * pans de mur restent noirs.
+ */
+.oeil {
+  /* La largeur et la longueur des couloirs partent de cette unité. */
+  --u: max(50cqw, 27.5cqh);
+  --l: calc(var(--u) * 1.5);
+  --h: 70cqh;
+  --p: calc(var(--u) * 0.6);
+  --travee: calc(var(--u) * 1.5);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  transform: scale(2);
+  transform-origin: 0 0;
+  perspective: var(--p);
+}
+
+/* La tête du visiteur pivote autour de ses yeux. */
+.monde {
+  --marche: 0;
+  --tour: 0deg;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--p)) rotateY(var(--tour)) translateZ(calc(var(--p) * -1))
+    translateY(calc(var(--h) * -0.12));
+  transition: transform 0.45s ease;
+}
+
+.monde.glisse {
+  transition: none;
+}
+
+/* Seules les œuvres reçoivent le clic : le plan de la scène les masquerait. */
+.oeil,
+.monde,
+.monde > * {
+  pointer-events: none;
+}
+
+.monde .oeuvre {
+  pointer-events: auto;
+}
+
+.monde > * {
+  --z: calc(var(--travee) * (var(--marche) - var(--rang) + 0.5) + var(--p));
+  position: absolute;
+  top: calc((50cqh - var(--h)) / 2);
+  left: calc((50cqw - var(--l)) / 2);
+  backface-visibility: hidden;
+}
+
+.teinte-1 {
+  --mur: #7d2f2a;
+}
+
+.teinte-2 {
+  --mur: #1f4a47;
+}
+
+.teinte-3 {
+  --mur: #24305a;
+}
+
+/*
+ * Les plans du couloir sont immenses : on les peint en aplats et en bandes.
+ * Des dégradés à cette taille saturent la mémoire graphique, et des morceaux
+ * du décor restent noirs. La pénombre des travées lointaines est donc mêlée
+ * directement aux couleurs.
+ */
+.monde > * {
+  --voile: calc(var(--ombre, 0) * 100%);
+}
+
+.paroi::before,
+.paroi::after,
+.sol::before,
+.sol::after,
+.plafond::before,
+.plafond::after,
+.fond::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.paroi {
+  width: var(--travee);
+  height: var(--h);
+  left: calc((50cqw - var(--travee)) / 2) !important;
+  container-type: size;
+  background: color-mix(in srgb, #120c07 var(--voile), var(--mur));
+}
+
+/* lambris et plinthe */
+.paroi::before,
+.fond::before {
+  inset: 76% 0 0;
+  border-top: 1cqh solid color-mix(in srgb, #120c07 var(--voile), #c9a35a);
+  border-bottom: 4cqh solid color-mix(in srgb, #120c07 var(--voile), #1b120a);
+  background: color-mix(in srgb, #120c07 var(--voile), #3a2814);
+}
+
+/* corniche, et la cimaise que dessine son ombre portée */
+.paroi::after {
+  inset: 0 0 auto;
+  height: 3cqh;
+  border-bottom: 1.5cqh solid color-mix(in srgb, #120c07 var(--voile), #8d7445);
+  background: color-mix(in srgb, #120c07 var(--voile), #e9dcbb);
+  box-shadow: 0 8cqh 0 -1.2cqh color-mix(in srgb, #120c07 var(--voile), #c9a35a);
+}
+
+.paroi.gauche {
+  transform: translate3d(calc(var(--l) / -2), 0, calc(var(--z) - var(--travee) / 2)) rotateY(90deg);
+}
+
+.paroi.droite {
+  transform: translate3d(calc(var(--l) / 2), 0, calc(var(--z) - var(--travee) / 2)) rotateY(-90deg);
+}
+
+.sol,
+.plafond {
+  width: var(--l);
+  height: var(--travee);
+  top: calc((50cqh - var(--travee)) / 2) !important;
+}
+
+/* parquet, tapis rouge bordé d’or, joints entre les lames */
+.sol {
+  transform: translate3d(0, calc(var(--h) / 2), calc(var(--z) - var(--travee) / 2)) rotateX(90deg);
+  border-top: 3px solid color-mix(in srgb, #120c07 var(--voile), #4d3219);
+  background: color-mix(in srgb, #120c07 var(--voile), #7a5230);
+}
+
+.sol::before {
+  inset: 0 33%;
+  border: solid color-mix(in srgb, #120c07 var(--voile), #b58d49);
+  border-width: 0 3px;
+  background: color-mix(in srgb, #120c07 var(--voile), #7a1c18);
+}
+
+.sol::after {
+  inset: 0 16%;
+  border: solid color-mix(in srgb, #120c07 var(--voile), #5a3b20);
+  border-width: 0 2px;
+}
+
+/* une verrière au milieu de chaque travée */
+.plafond {
+  transform: translate3d(0, calc(var(--h) / -2), calc(var(--z) - var(--travee) / 2)) rotateX(-90deg);
+  background: color-mix(in srgb, #120c07 var(--voile), #4a3b28);
+}
+
+.plafond::before {
+  inset: 20% 27%;
+  border: 3px solid color-mix(in srgb, #120c07 var(--voile), #2a1f14);
+  background: color-mix(in srgb, #120c07 var(--voile), #ebdfbd);
+}
+
+.plafond::after {
+  inset: 20% calc(50% - 1px);
+  background: color-mix(in srgb, #120c07 var(--voile), #2a1f14);
+}
+
+/* Une arche à colonnes entre deux travées */
+.arche {
+  width: var(--l);
+  height: var(--h);
+  transform: translateZ(var(--z));
+  border: solid color-mix(in srgb, #120c07 var(--voile), #cdbf9f);
+  border-width: calc(var(--h) * 0.05) calc(var(--l) * 0.035) 0;
+  outline: 2px solid color-mix(in srgb, #120c07 var(--voile), #8d7445);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+
+/* L’enseigne pend au bout de la première travée de son couloir. */
+.panneau {
+  width: var(--l);
+  height: var(--h);
+  transform: translateZ(calc(var(--z) - var(--travee)));
+  pointer-events: none;
+}
+
+.enseigne {
+  position: absolute;
+  top: 29%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #d9b668;
+  background: #140d07;
+  color: #f7ecd2;
+  font-family: var(--police-titre);
+  font-size: clamp(0.4rem, 1.1cqw, 0.75rem);
+  white-space: nowrap;
+}
+
+/* Les œuvres sont accrochées à plat sur le mur. */
+main .entree .oeuvre {
+  position: absolute;
+  top: 34%;
+  left: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  width: 40%;
+  height: 46%;
+  padding: 2cqh;
+  border: 1.5cqh solid #3a2412;
+  border-radius: 0;
+  outline: 0.5cqh solid #c9a35a;
+  outline-offset: -2cqh;
+  background: linear-gradient(160deg, #f8f1de, #dccba3);
+  box-shadow: 0 2cqh 3cqh rgb(0 0 0 / 55%);
+  color: #2a1c0e;
+  cursor: pointer;
+  filter: brightness(calc(1 - var(--ombre, 0)));
+}
+
+main .entree .oeuvre:hover,
+main .entree .oeuvre:focus-visible {
+  outline-color: #ffe39a;
+  background: linear-gradient(160deg, #fffaf0, #eddcb2);
+}
+
+main .entree .oeuvre.futur {
+  background: linear-gradient(160deg, #eef2fc, #b9c6e6);
+}
+
+.oeuvre-annee {
+  margin-top: auto;
+  color: #7a5a1e;
+  font-family: var(--police-titre);
+  font-size: min(13cqh, 11cqw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* La plaque de laiton sous le tableau */
+.oeuvre-titre {
+  align-self: center;
+  margin-top: auto;
+  padding: 0.8cqh 2cqh;
+  border: 1px solid #7a5a1e;
+  background: linear-gradient(#e8cd86, #b8933f);
+  color: #241703;
+  font-family: var(--police-titre);
+  font-size: min(3.8cqh, 3.4cqw);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Le mur du fond : la dernière année */
+.monde > .fond {
+  width: var(--l);
+  height: var(--h);
+  transform: translateZ(var(--z));
+  container-type: size;
+  background: #24305a;
+}
+
+main .entree .fond p {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #f0d494;
+  font-family: var(--police-titre);
+  font-size: min(4cqh, 3.4cqw);
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+main .entree .fond .oeuvre {
+  left: 28%;
+  top: 38%;
+  width: 44%;
+  height: 46%;
+}
+
+main .entree .fond .oeuvre {
+  box-shadow: 0 1cqh 2cqh rgb(0 0 0 / 55%);
+}
+
+.fond .oeuvre-annee {
+  font-size: min(15cqh, 12cqw);
+}
+
+.fond .oeuvre-titre {
+  font-size: min(4cqh, 4cqw);
+}
+
+/* La fiche ouverte devant l’œuvre */
+main .entree .fiche {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(34rem, 92%);
+  max-height: 92%;
+  overflow: auto;
+  padding: 1.5rem;
+  border: 0.5rem solid #3a2412;
+  outline: 2px solid #c9a35a;
+  outline-offset: -0.6rem;
+  background: #f8f1de;
+  box-shadow: 0 0 0 100vmax rgb(10 6 3 / 65%);
+  text-align: center;
+}
+
+main .entree .fiche[hidden] {
+  display: none;
+}
+
+main .entree .fiche h3 {
+  margin: 0.25rem 0 0.75rem;
+  color: #2a1c0e;
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+}
+
+main .entree .fiche p {
+  margin: 0 auto 1rem;
+  color: #3b2d1c;
+}
+
+main .entree .fiche .fiche-couloir {
+  margin: 0;
+  color: #7a5a1e;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+main .entree .fiche button {
+  background: #2a1c0e;
+  color: #f7ecd2;
+}
+
+.entree.immediate .scene,
+.entree.immediate .battant,
+.entree.immediate .interieur {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entree * {
+    transition-delay: 0s !important;
+  }
 }

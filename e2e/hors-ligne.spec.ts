@@ -19,5 +19,5 @@ test('la langue choisie est conservée', async ({ page }) => {
   await page.reload();
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Museum of Human Achievements');
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'Rooms' })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Timeline' })).toBeVisible();
 });
