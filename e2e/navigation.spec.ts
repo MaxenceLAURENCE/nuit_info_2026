@@ -8,7 +8,7 @@ test('la navigation affiche chaque page', async ({ page }) => {
     ['Frise', 'La frise 2006–2046'],
     ['Salles', 'Salles thématiques'],
     ['Visite guidée', 'Visite guidée'],
-    ['Traversée', 'Traversée sous la Manche'],
+    ['Le musée', 'Le musée'],
     ['Quiz', 'Pause en famille'],
   ] as const;
 

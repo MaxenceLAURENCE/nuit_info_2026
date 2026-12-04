@@ -13,7 +13,7 @@
 | 0:20 | Menu : Salles, Visite guidée | Montrer les salles et la visite. |
 | 1:00 | Bouton `English`, puis `Français` | Le musée est bilingue et mémorise le choix. |
 | 1:15 | `F12` > Network > `Offline`, puis recharger | Sous la Manche, le réseau coupe : le musée reste utilisable. |
-| 1:35 | Page Traversée > `Démarrer la traversée` | Le train part de Calais. |
+| 1:35 | Page Le musée > `Entrer dans le musée`, puis `Démarrer la traversée` | Le train part de Calais. |
 | 1:40 | `Événement suivant`, une fois par explication | Remous (tremblement), tunnel (ombre), contrôle britannique (anglais), retour (français). |
 | 2:15 | `Jouer au quiz`, répondre à 2 questions | Une activité en famille, réussites réelles et futur imaginé. |
 | 2:45 | Appuyer sur `Tab` après un rechargement | Lien d'évitement et navigation au clavier : un musée accessible. |
