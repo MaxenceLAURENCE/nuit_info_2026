@@ -1,4 +1,5 @@
 import { creerCouloirs } from '../couloirs/couloirs';
+import { creerElement as creer } from '../dom';
 import { t } from '../i18n/i18n';
 import { arreter } from '../traversee/evenements';
 
@@ -7,18 +8,6 @@ let entre = false;
 
 export function ressortir(): void {
   entre = false;
-}
-
-function creer<K extends keyof HTMLElementTagNameMap>(
-  doc: Document,
-  balise: K,
-  classe: string,
-  texte = '',
-): HTMLElementTagNameMap[K] {
-  const element = doc.createElement(balise);
-  element.className = classe;
-  element.textContent = texte;
-  return element;
 }
 
 function photo(doc: Document, description: string): HTMLImageElement {

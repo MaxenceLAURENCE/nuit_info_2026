@@ -1,3 +1,4 @@
+import { creerElement as creer } from '../dom';
 import { t, type Texte } from '../i18n/i18n';
 import { arreter, evenementCourant } from '../traversee/evenements';
 import { questions, type Categorie, type Question } from './questions';
@@ -20,18 +21,6 @@ export function tirer(hasard = Math.random): Question {
     restantes = [...questions];
   }
   return restantes.splice(Math.floor(hasard() * restantes.length), 1)[0] as Question;
-}
-
-function creer<K extends keyof HTMLElementTagNameMap>(
-  doc: Document,
-  balise: K,
-  classe: string,
-  texte: string,
-): HTMLElementTagNameMap[K] {
-  const element = doc.createElement(balise);
-  element.className = classe;
-  element.textContent = texte;
-  return element;
 }
 
 function bouton(doc: Document, classe: string, texte: string, action: () => void): HTMLButtonElement {

@@ -1,4 +1,4 @@
-import { renderTitle, type Page } from '../dom';
+import { creerElement as creer, renderTitle, type Page } from '../dom';
 import { t, type Texte } from '../i18n/i18n';
 
 export const nomDuMusee: Texte = {
@@ -46,18 +46,6 @@ const portes = [
     ],
   ),
 ];
-
-function creer<K extends keyof HTMLElementTagNameMap>(
-  doc: Document,
-  balise: K,
-  classe: string,
-  texte = '',
-): HTMLElementTagNameMap[K] {
-  const element = doc.createElement(balise);
-  element.className = classe;
-  element.textContent = texte;
-  return element;
-}
 
 // L’accueil est l’affiche de l’exposition, suivie du plan des salles.
 export const renderAccueil: Page = (container) => {
