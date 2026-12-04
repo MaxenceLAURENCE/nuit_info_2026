@@ -757,3 +757,122 @@ main a.porte p {
   font-size: 2rem;
   line-height: 1;
 }
+
+/* Frise : un axe horizontal, des cartels de musée au-dessus et au-dessous */
+.frise {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  border-block: 1px solid var(--bordure);
+}
+
+.frise-piste {
+  --pas: 7rem;
+  position: relative;
+  width: calc(var(--duree) * var(--pas) + 15rem);
+  height: 30rem;
+}
+
+/* L’axe : plein jusqu’à aujourd’hui, en pointillés pour le futur. */
+.frise-piste::before,
+.frise-piste::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 3px;
+}
+
+.frise-piste::before {
+  left: 0;
+  width: calc(var(--present) * var(--pas) + 1rem);
+  background: var(--texte);
+}
+
+.frise-piste::after {
+  left: calc(var(--present) * var(--pas) + 1rem);
+  right: 0;
+  background: repeating-linear-gradient(90deg, var(--or) 0 0.6rem, transparent 0.6rem 1.1rem);
+}
+
+main .frise-piste ol {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+}
+
+main .jalon {
+  position: absolute;
+  left: calc(var(--annee) * var(--pas) + 1rem);
+  width: 13rem;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid var(--texte);
+  line-height: 1.4;
+}
+
+main .jalon.haut {
+  bottom: 50%;
+  padding-bottom: 1.5rem;
+}
+
+main .jalon.bas {
+  top: 50%;
+  padding-top: 1.5rem;
+}
+
+/* Le repère posé sur l’axe */
+.jalon::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--texte);
+  rotate: 45deg;
+}
+
+.jalon.haut::before {
+  bottom: -0.45rem;
+}
+
+.jalon.bas::before {
+  top: -0.3rem;
+}
+
+.jalon time {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+main .jalon h2 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+main .jalon p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Les souvenirs du futur sont moins nets. */
+main .jalon.futur {
+  border-left: 2px dashed var(--or);
+  font-style: italic;
+}
+
+.jalon.futur::before {
+  background: var(--fond);
+  border: 2px solid var(--or);
+}
+
+.jalon small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-secondaire);
+}

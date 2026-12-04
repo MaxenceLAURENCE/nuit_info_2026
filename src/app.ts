@@ -1,4 +1,5 @@
 import { nomDuMusee, renderAccueil } from './accueil/accueil';
+import { renderFrise } from './frise/frise';
 import { applyTranslations, getLang, setLang, t } from './i18n/i18n';
 import { renderQuiz } from './quiz/quiz';
 import { startRouter, type Routes } from './router';
@@ -10,6 +11,7 @@ import { renderVisite } from './visite/visite';
 
 export const routes: Routes = {
   '/': renderAccueil,
+  '/frise': renderFrise,
   '/salles': renderSalles,
   '/visite': renderVisite,
   '/traversee': renderTraversee,
