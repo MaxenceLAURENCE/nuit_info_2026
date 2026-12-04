@@ -90,7 +90,7 @@
   }
 }
 
-/* Passage dans le tunnel : une ombre glisse sur la page, sans changer de thème */
+/* Passage dans le tunnel : une ombre descend sur la page, sans changer de thème */
 body::after {
   content: '';
   position: fixed;
@@ -99,13 +99,13 @@ body::after {
   pointer-events: none;
   background: radial-gradient(ellipse at center, rgb(4 8 20 / 32%) 35%, rgb(4 8 20 / 62%) 100%);
   opacity: 0;
-  transform: translateX(-100%);
+  transform: translateY(-100%);
   transition: opacity 600ms ease, transform 0s linear 600ms;
 }
 
 body.tunnel::after {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition: transform 1.2s ease-out, opacity 400ms ease;
 }
 
