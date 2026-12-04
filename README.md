@@ -45,3 +45,6 @@ Répartition des tâches : [TODO.md](./TODO.md).
 ## Équipe
 - **Enzo Ciuffa :** [GitHub](https://github.com/Fr0st16) · [LinkedIn](https://www.linkedin.com/in/enzo-ciuffa-482017330/)
 - **Maxence Laurence :** [GitHub](https://github.com/maxenceLAURENCE/) · [LinkedIn](https://www.linkedin.com/in/maxence-laurence-937645340)
+## Licence
+
+Code sous licence [MIT](./LICENSE).
