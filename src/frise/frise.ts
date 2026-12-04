@@ -48,14 +48,10 @@ function creerJalon(doc: Document, jalon: Jalon, rang: number): HTMLLIElement {
 
 export const renderFrise: Page = (container) => {
   renderTitle(container, t({ fr: 'La frise 2006–2046', en: 'Timeline 2006–2046' }));
+  // Comme le musée, la page est la frise : son titre ne sert qu’aux lecteurs d’écran.
+  container.querySelector('h1')?.classList.add('invisible');
 
   const doc = container.ownerDocument;
-  const consigne = doc.createElement('p');
-  consigne.textContent = t({
-    fr: 'Tournez la molette sur la frise : vers le bas pour avancer dans le temps, vers le haut pour revenir. Au doigt ou au clavier (flèches), cela marche aussi.',
-    en: 'Use the mouse wheel on the timeline: scroll down to move forward in time, up to go back. Swiping or the arrow keys work too.',
-  });
-
   const frise = doc.createElement('div');
   frise.className = 'frise';
   frise.tabIndex = 0;
@@ -71,7 +67,7 @@ export const renderFrise: Page = (container) => {
   liste.append(...jalons.map((jalon, rang) => creerJalon(doc, jalon, rang)));
   piste.append(liste);
   frise.append(piste);
-  container.append(consigne, frise);
+  container.append(frise);
 
   frise.scrollLeft = position;
   frise.addEventListener('scroll', () => {

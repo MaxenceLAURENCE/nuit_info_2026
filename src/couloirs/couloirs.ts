@@ -1,5 +1,7 @@
 import { AUJOURDHUI, jalons } from '../frise/jalons';
 import { t, type Texte } from '../i18n/i18n';
+import { creerPause } from '../quiz/pause';
+import { surprendre } from '../traversee/evenements';
 import autres from './oeuvres.json';
 
 export interface Oeuvre {
@@ -38,6 +40,11 @@ const quarts: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 let position = 0;
 let tour = 0;
 
+// La traversée se ressent en marchant : un événement toutes les deux à quatre travées.
+let dernierPas = -RECUL;
+let parcouru = 0;
+let prochain = 2;
+
 const borner = (angle: number): number => Math.min(FACE, Math.max(-FACE, angle));
 
 function creer<K extends keyof HTMLElementTagNameMap>(
@@ -67,8 +74,8 @@ function tableau(doc: Document, oeuvre: Oeuvre, ouvrir: (o: Oeuvre, b: HTMLEleme
   cadre.classList.toggle('futur', oeuvre.annee > AUJOURDHUI);
   cadre.setAttribute('aria-label', `${oeuvre.annee} · ${t(oeuvre.titre)}`);
   cadre.append(
-    creer(doc, 'span', 'oeuvre-annee', String(oeuvre.annee)),
     creer(doc, 'span', 'oeuvre-titre', t(oeuvre.titre)),
+    creer(doc, 'span', 'oeuvre-annee', String(oeuvre.annee)),
   );
   cadre.addEventListener('click', () => ouvrir(oeuvre, cadre));
   return cadre;
@@ -241,9 +248,20 @@ export function creerCouloirs(doc: Document): HTMLElement {
     true,
   );
 
+  const ressentir = (): void => {
+    const pas = marche();
+    parcouru += Math.abs(pas - dernierPas);
+    dernierPas = pas;
+    if (parcouru >= prochain) {
+      parcouru = 0;
+      prochain = 2 + Math.random() * 2;
+      surprendre();
+    }
+  };
   galerie.addEventListener('scroll', () => {
     position = galerie.scrollTop;
     avancer();
+    ressentir();
   });
   // Au clavier : haut et bas pour marcher, gauche et droite pour se tourner.
   galerie.addEventListener('keydown', (event) => {
@@ -267,6 +285,6 @@ export function creerCouloirs(doc: Document): HTMLElement {
     avancer();
   });
 
-  musee.append(galerie, fiche);
+  musee.append(galerie, fiche, creerPause(doc));
   return musee;
 }

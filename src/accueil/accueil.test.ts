@@ -4,7 +4,7 @@ import { renderAccueil } from './accueil';
 describe('renderAccueil', () => {
   beforeEach(() => localStorage.clear());
 
-  it('raconte le retour de 2046 et ouvre les trois espaces', () => {
+  it('raconte le retour de 2046 et ouvre les deux espaces', () => {
     const container = document.createElement('div');
 
     renderAccueil(container);
@@ -12,7 +12,7 @@ describe('renderAccueil', () => {
     expect(container.querySelector('h1')?.textContent).toBe('Musée des réussites de l’Humanité');
     expect(container.textContent).toContain('2046');
     const liens = [...container.querySelectorAll('a')].map((lien) => lien.getAttribute('href'));
-    expect(liens).toEqual(['#/frise', '#/traversee', '#/quiz']);
+    expect(liens).toEqual(['#/frise', '#/traversee']);
   });
 
   it('s’affiche en anglais', () => {

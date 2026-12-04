@@ -1,7 +1,6 @@
 import { nomDuMusee, renderAccueil } from './accueil/accueil';
 import { renderFrise } from './frise/frise';
 import { applyTranslations, getLang, setLang, t } from './i18n/i18n';
-import { renderQuiz } from './quiz/quiz';
 import { startRouter, type Routes } from './router';
 import { startBandeau } from './traversee/bandeau';
 import { startConnectionStatus } from './traversee/connexion';
@@ -11,7 +10,6 @@ export const routes: Routes = {
   '/': renderAccueil,
   '/frise': renderFrise,
   '/traversee': renderTraversee,
-  '/quiz': renderQuiz,
 };
 
 function required(doc: Document, selector: string): HTMLElement {

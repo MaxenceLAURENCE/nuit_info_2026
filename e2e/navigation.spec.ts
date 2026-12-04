@@ -7,7 +7,6 @@ test('la navigation affiche chaque page', async ({ page }) => {
   const pages = [
     ['Frise', 'La frise 2006–2046'],
     ['Le musée', 'Le musée'],
-    ['Quiz', 'Pause en famille'],
   ] as const;
 
   for (const [link, title] of pages) {
@@ -16,11 +15,19 @@ test('la navigation affiche chaque page', async ({ page }) => {
   }
 });
 
+test('le logo ramène à l’accueil', async ({ page }) => {
+  await page.goto('./#/frise');
+  await page.getByRole('link', { name: 'Retour à l’accueil' }).click();
+
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Musée des réussites de l’Humanité');
+});
+
 test('l’accueil ouvre les espaces du musée', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('main').getByRole('link', { name: 'Pause en famille' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Le musée' }).click();
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pause en famille');
+  await expect(page.getByRole('button', { name: 'Entrer dans le musée' })).toBeVisible();
 });
 
 test('la molette fait avancer puis reculer la frise', async ({ page }) => {

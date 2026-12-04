@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { arreter, evenementCourant, surprendre } from '../traversee/evenements';
 import { creerEntree, ressortir } from './entree';
 
 function bouton(entree: HTMLElement, classe: string): HTMLButtonElement {
@@ -9,6 +10,7 @@ describe('entrée du musée', () => {
   beforeEach(() => {
     localStorage.clear();
     ressortir();
+    arreter();
     document.body.replaceChildren();
   });
 
@@ -28,8 +30,11 @@ describe('entrée du musée', () => {
     const entree = creerEntree(document);
     document.body.append(entree);
     bouton(entree, 'pousser').click();
+    surprendre();
 
     bouton(entree, 'sortir').click();
+    // Dehors, la traversée ne se fait plus sentir.
+    expect(evenementCourant()).toBeUndefined();
     expect(entree.classList.contains('ouverte')).toBe(false);
     expect(document.activeElement).toBe(bouton(entree, 'pousser'));
   });
@@ -41,7 +46,8 @@ describe('entrée du musée', () => {
     const entree = creerEntree(document);
 
     expect(entree.className).toBe('entree ouverte immediate');
-    expect(entree.querySelector('h2')?.textContent).toBe('Welcome to the museum');
+    expect(bouton(entree, 'sortir').textContent).toBe('Step outside');
+    expect(entree.querySelector('h2')).toBeNull();
     expect(entree.querySelectorAll('a')).toHaveLength(0);
     expect(entree.querySelector('.couloirs')).not.toBeNull();
   });
