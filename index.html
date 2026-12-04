@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Musée des réussites de l'Humanité, de 2006 à 2046" />
+    <meta name="theme-color" content="#1f47a8" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Musée des réussites de l'Humanité</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#app" data-fr="Aller au contenu principal" data-en="Skip to main content">
+      Aller au contenu principal
+    </a>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <img src="/icon.svg" alt="" class="brand-logo" width="32" height="32" />
+          <span class="brand-name" data-fr="Musée 2006–2046" data-en="Museum 2006–2046">Musée 2006–2046</span>
+        </div>
+        <nav aria-label="Navigation principale">
+          <a href="#/" data-fr="Accueil" data-en="Home">Accueil</a>
+          <a href="#/salles" data-fr="Salles" data-en="Rooms">Salles</a>
+          <a href="#/visite" data-fr="Visite guidée" data-en="Guided tour">Visite guidée</a>
+          <a href="#/traversee" data-fr="Traversée" data-en="Crossing">Traversée</a>
+          <a href="#/quiz" data-fr="Quiz" data-en="Quiz">Quiz</a>
+        </nav>
+        <button id="langue" type="button" data-fr="English" data-en="Français">English</button>
+      </div>
+      <p id="connexion" role="status"></p>
+      <div id="bandeau"></div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer>
+      <p data-fr="Musée des réussites de l’Humanité · La Nuit de l’Info 2026" data-en="Museum of Human Achievements · La Nuit de l’Info 2026">
+        Musée des réussites de l’Humanité · La Nuit de l’Info 2026
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
