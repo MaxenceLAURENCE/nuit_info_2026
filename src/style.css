@@ -6,37 +6,37 @@
 :root {
   color-scheme: light dark;
 
-  --fond: #f3ecdf;
+  --fond: light-dark(#f3ecdf, #15110c);
   --fond-gradient: none;
-  --surface: #fbf7ef;
-  --surface-alt: #e9dfcb;
+  --surface: light-dark(#fbf7ef, #1e1811);
+  --surface-alt: light-dark(#e9dfcb, #2a2118);
   --surface-entete: #16110c;
 
-  --texte: #1b1611;
-  --texte-secondaire: #574b3d;
+  --texte: light-dark(#1b1611, #efe6d4);
+  --texte-secondaire: light-dark(#574b3d, #bcae95);
 
-  --accent: #7d2f2a;
-  --accent-hover: #5c1f1b;
-  --accent-texte: #fbf7ef;
-  --accent-doux: rgb(125 47 42 / 10%);
+  --accent: light-dark(#7d2f2a, #d9b668);
+  --accent-hover: light-dark(#5c1f1b, #f0d494);
+  --accent-texte: light-dark(#fbf7ef, #15110c);
+  --accent-doux: light-dark(rgb(125 47 42 / 10%), rgb(217 182 104 / 14%));
 
-  --or: #a8803a;
-  --or-clair: #d9b668;
+  --or: light-dark(#a8803a, #d9b668);
+  --or-clair: light-dark(#d9b668, #f0d494);
 
-  --bordure: rgb(27 22 17 / 22%);
+  --bordure: light-dark(rgb(27 22 17 / 22%), rgb(239 230 212 / 20%));
   --ombre-sm: none;
   --ombre-md: none;
 
-  --alerte-fond: #efe0b8;
-  --alerte-texte: #4a3608;
+  --alerte-fond: light-dark(#efe0b8, #3a2c0c);
+  --alerte-texte: light-dark(#4a3608, #f3dfa6);
   --alerte-bord: #a8803a;
 
-  --succes-fond: #e3ead8;
-  --succes-texte: #2f4a1c;
+  --succes-fond: light-dark(#e3ead8, #1f2a16);
+  --succes-texte: light-dark(#2f4a1c, #c9dcaa);
   --succes-bord: #6f8a4a;
 
-  --erreur-fond: #f1dcd6;
-  --erreur-texte: #6e1f1a;
+  --erreur-fond: light-dark(#f1dcd6, #3a1714);
+  --erreur-texte: light-dark(#6e1f1a, #f1c1b9);
   --erreur-bord: #a2463d;
 
   /* Typographie & rythmes */
@@ -50,57 +50,18 @@
   --transition: 160ms ease;
 }
 
-/* Le musée la nuit */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #15110c;
-    --surface: #1e1811;
-    --surface-alt: #2a2118;
-
-    --texte: #efe6d4;
-    --texte-secondaire: #bcae95;
-
-    --accent: #d9b668;
-    --accent-hover: #f0d494;
-    --accent-texte: #15110c;
-    --accent-doux: rgb(217 182 104 / 14%);
-
-    --or: #d9b668;
-    --or-clair: #f0d494;
-
-    --bordure: rgb(239 230 212 / 20%);
-
-    --alerte-fond: #3a2c0c;
-    --alerte-texte: #f3dfa6;
-    --alerte-bord: #a8803a;
-
-    --succes-fond: #1f2a16;
-    --succes-texte: #c9dcaa;
-    --succes-bord: #6f8a4a;
-
-    --erreur-fond: #3a1714;
-    --erreur-texte: #f1c1b9;
-    --erreur-bord: #a2463d;
-  }
+/* Passage dans le tunnel : tout le musée bascule d’un coup dans la nuit */
+:root:has(body.tunnel) {
+  color-scheme: dark;
 }
 
-/* Passage dans le tunnel : une ombre descend sur la page, sans changer de thème */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, rgb(4 8 20 / 32%) 35%, rgb(4 8 20 / 62%) 100%);
-  opacity: 0;
-  transform: translateY(-100%);
-  transition: opacity 600ms ease, transform 0s linear 600ms;
+/* Dans les couloirs, la lumière s’éteint : seuls les tableaux restent éclairés. */
+body.tunnel .monde > * {
+  --voile: calc(62% + var(--ombre, 0) * 38%);
 }
 
-body.tunnel::after {
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform 1.2s ease-out, opacity 400ms ease;
+body.tunnel main .entree .oeuvre {
+  filter: brightness(calc(0.8 - var(--ombre, 0) * 0.8));
 }
 
 body.remous {

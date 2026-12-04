@@ -20,8 +20,8 @@ export const evenements: Evenement[] = [
   {
     ombre: true,
     message: {
-      fr: 'Passage dans le tunnel : l’ombre tombe sur le musée.',
-      en: 'Entering the tunnel: a shadow falls over the museum.',
+      fr: 'Passage dans le tunnel : le musée passe en mode sombre.',
+      en: 'Entering the tunnel: the museum switches to dark mode.',
     },
   },
   {

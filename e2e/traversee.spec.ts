@@ -24,6 +24,27 @@ test('la traversée se ressent en marchant dans le musée', async ({ page }) => 
   await expect(page.locator('body')).not.toHaveClass(/tunnel|remous/);
 });
 
+test('dans le tunnel, tout le site passe d’un coup en thème sombre', async ({ page }) => {
+  // Le hasard tombe sur le deuxième événement : le passage dans le tunnel.
+  await page.addInitScript(() => {
+    Math.random = () => 0.3;
+  });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('./#/traversee');
+  await page.getByRole('button', { name: 'Entrer dans le musée' }).click();
+  const couloirs = page.getByRole('region', { name: 'Couloirs du musée' });
+  await expect(couloirs).toBeVisible();
+  const fond = (): Promise<string> => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await fond()).toBe('rgb(243, 236, 223)');
+
+  await couloirs.hover();
+  for (let pas = 0; pas < 6; pas += 1) {
+    await page.mouse.wheel(0, 400);
+  }
+  await expect(page.locator('#bandeau p')).toContainText('tunnel');
+  expect(await fond()).toBe('rgb(21, 17, 12)');
+});
+
 test('à la pause en famille, une question du quiz s’ouvre dans la visite', async ({ page, context }) => {
   // Le hasard choisit toujours le dernier possible : la pause en famille vient en premier.
   await page.addInitScript(() => {
