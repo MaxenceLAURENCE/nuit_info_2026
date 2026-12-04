@@ -14,7 +14,7 @@
 | 1:00 | Bouton `English`, puis `Français` | Le musée est bilingue et mémorise le choix. |
 | 1:15 | `F12` > Network > `Offline`, puis recharger | Sous la Manche, le réseau coupe : le musée reste utilisable. |
 | 1:35 | Page Le musée > `Entrer dans le musée`, puis avancer à la molette | La traversée ne se voit pas, elle se ressent : toutes les deux à quatre travées, un événement au hasard. |
-| 1:50 | Continuer à marcher, une explication par événement | Remous (tremblement), tunnel (ombre), contrôle britannique (anglais, puis retour au français). |
+| 1:50 | Continuer à marcher, une explication par événement | Remous (tremblement), tunnel (ombre), contrôle britannique (anglais, puis « Retour côté français » annoncé). Chaque événement s’affiche dans un cartel sous le menu. |
 | 2:15 | À la pause en famille, répondre à la question qui s'ouvre, puis `Reprendre la visite` | Une activité en famille : 20 questions tirées au hasard, réussites réelles et futur imaginé. |
 | 2:45 | Appuyer sur `Tab` après un rechargement | Lien d'évitement et navigation au clavier : un musée accessible. |
 

@@ -89,7 +89,7 @@ body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 40;
   pointer-events: none;
   background: radial-gradient(ellipse at center, rgb(4 8 20 / 32%) 35%, rgb(4 8 20 / 62%) 100%);
   opacity: 0;
@@ -276,18 +276,48 @@ nav a[aria-current='page'] {
   display: none;
 }
 
-/* La traversée se ressent sans phrase à l’écran : seuls les lecteurs d’écran l’annoncent. */
+/* Ce qui arrive pendant la traversée : un cartel sombre, sous le fronton */
 #bandeau {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  top: calc(100% + 0.9rem);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 1.3rem;
+  border: 1px solid #a8803a;
+  outline: 1px solid rgb(168 128 58 / 45%);
+  outline-offset: 3px;
+  background: rgb(22 17 12 / 92%);
+  color: #f7ecd2;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: cartel 0.4s ease-out;
+}
+
+/* Au repos : rien à l’écran, mais la zone d’annonce reste en place. */
+#bandeau:has(p:empty) {
+  padding: 0;
+  border: 0;
+  outline: 0;
+  animation: none;
+}
+
+#bandeau p {
+  margin: 0;
 }
 
 #bandeau p:empty {
   display: none;
+}
+
+@keyframes cartel {
+  from {
+    opacity: 0;
+    translate: -50% -0.5rem;
+  }
 }
 
 /* Présent pour les lecteurs d’écran, caché à l’œil */
