@@ -11,8 +11,8 @@ export default defineConfig({
         short_name: 'Musée 2046',
         lang: 'fr',
         display: 'standalone',
-        theme_color: '#1f47a8',
-        background_color: '#ffffff',
+        theme_color: '#16110c',
+        background_color: '#f3ecdf',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }],
       },
       workbox: {

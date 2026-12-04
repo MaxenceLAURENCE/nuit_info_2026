@@ -1,15 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../i18n/i18n';
 import { startBandeau } from './bandeau';
-import { arreter, demarrer } from './evenements';
+import { arreter, DUREE, evenementCourant, surprendre } from './evenements';
 
-describe('bandeau de traversée', () => {
+describe('bulle de la traversée', () => {
   let bandeau: HTMLElement;
   const message = () => bandeau.querySelector('p')?.textContent;
-  const quiz = () => bandeau.querySelector('a') as HTMLAnchorElement;
-  const stop = () => bandeau.querySelector('.arret') as HTMLButtonElement;
-  const suivant = () => bandeau.querySelector('.suivant') as HTMLButtonElement;
-  const train = () => bandeau.querySelector('.train') as HTMLElement;
+  const corps = document.body.classList;
 
   beforeEach(() => {
     localStorage.clear();
@@ -25,60 +22,32 @@ describe('bandeau de traversée', () => {
 
   it('est vide au repos', () => {
     expect(message()).toBe('');
-    expect(stop().hidden).toBe(true);
-    expect(quiz().hidden).toBe(true);
   });
 
-  it('applique les effets de chaque étape', () => {
-    demarrer(10);
-    expect(message()).toContain('1/5');
-    expect(document.body.classList.contains('remous')).toBe(true);
+  it('fait trembler le musée, puis le laisse en paix', () => {
+    surprendre(() => 0);
+    expect(message()).toContain('Remous');
+    expect(corps.contains('remous')).toBe(true);
 
-    vi.advanceTimersByTime(10);
-    expect(document.body.classList.contains('remous')).toBe(false);
-    expect(document.body.classList.contains('tunnel')).toBe(true);
-
-    vi.advanceTimersByTime(10);
-    expect(message()).toContain('British');
-
-    vi.advanceTimersByTime(20);
-    expect(document.body.classList.contains('tunnel')).toBe(false);
-    expect(quiz().hidden).toBe(false);
+    vi.advanceTimersByTime(DUREE);
+    expect(message()).toBe('');
+    expect(corps.contains('remous')).toBe(false);
   });
 
-  it('fait rouler le train à l’aller puis au retour', () => {
-    demarrer(10);
-    expect(train().style.left).toBe('25%');
-    expect(train().classList.contains('aller')).toBe(true);
-
-    suivant().click();
-    suivant().click();
-    expect(train().style.left).toBe('100%');
-
-    suivant().click();
-    expect(train().style.left).toBe('0%');
-    expect(train().classList.contains('aller')).toBe(false);
-
-    suivant().click();
-    expect(suivant().hidden).toBe(true);
+  it('assombrit le musée dans le tunnel', () => {
+    while (!evenementCourant()?.ombre) {
+      arreter();
+      surprendre();
+    }
+    expect(corps.contains('tunnel')).toBe(true);
+    expect(message()).toContain('tunnel');
   });
 
   it('suit un changement de langue manuel', () => {
-    demarrer(10);
+    surprendre(() => 0);
 
     setLang('en');
 
     expect(message()).toContain('Rough water');
-    expect(stop().textContent).toBe('Stop the crossing');
-  });
-
-  it('retire tout avec le bouton d’arrêt', () => {
-    demarrer(10);
-    vi.advanceTimersByTime(10);
-
-    stop().click();
-
-    expect(message()).toBe('');
-    expect(document.body.classList.contains('tunnel')).toBe(false);
   });
 });

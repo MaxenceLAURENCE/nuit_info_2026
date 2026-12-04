@@ -1,0 +1,74 @@
+import { creerCouloirs } from '../couloirs/couloirs';
+import { creerElement as creer } from '../dom';
+import { t } from '../i18n/i18n';
+import { arreter } from '../traversee/evenements';
+
+// Le visiteur déjà entré le reste, même quand la page est redessinée.
+let entre = false;
+
+export function ressortir(): void {
+  entre = false;
+}
+
+function photo(doc: Document, description: string): HTMLImageElement {
+  const image = doc.createElement('img');
+  image.src = 'porte.jpg';
+  image.alt = description;
+  return image;
+}
+
+// Chaque battant montre sa moitié de la porte, découpée dans la même photo.
+function battant(doc: Document, cote: 'gauche' | 'droit'): HTMLElement {
+  const element = creer(doc, 'div', `battant ${cote}`);
+  element.append(photo(doc, ''));
+  return element;
+}
+
+export function creerEntree(doc: Document): HTMLElement {
+  const entree = creer(doc, 'div', 'entree');
+  entree.tabIndex = -1;
+
+  const scene = creer(doc, 'div', 'scene');
+  const facade = photo(
+    doc,
+    t({
+      fr: 'Façade du musée : de hautes colonnes de pierre encadrent des portes en bois.',
+      en: 'Museum front: tall stone columns frame wooden doors.',
+    }),
+  );
+  const passage = creer(doc, 'div', 'passage');
+  passage.setAttribute('aria-hidden', 'true');
+  passage.append(battant(doc, 'gauche'), battant(doc, 'droit'));
+  scene.append(facade, passage);
+
+  const commandes = creer(doc, 'div', 'commandes');
+  const pousser = creer(doc, 'button', 'pousser', t({ fr: 'Entrer dans le musée', en: 'Enter the museum' }));
+  pousser.type = 'button';
+  commandes.append(pousser);
+
+  const interieur = creer(doc, 'div', 'interieur');
+  const sortir = creer(doc, 'button', 'sortir', t({ fr: 'Ressortir', en: 'Step outside' }));
+  sortir.type = 'button';
+  interieur.append(creerCouloirs(doc), sortir);
+
+  entree.append(scene, commandes, interieur);
+  // Déjà entré : on affiche l’intérieur sans rejouer l’animation.
+  entree.classList.toggle('ouverte', entre);
+  entree.classList.toggle('immediate', entre);
+
+  pousser.addEventListener('click', () => {
+    entre = true;
+    entree.classList.add('ouverte');
+    entree.focus({ preventScroll: true });
+    // Absent de certains environnements de test.
+    entree.scrollIntoView?.({ behavior: 'smooth' });
+  });
+  sortir.addEventListener('click', () => {
+    ressortir();
+    // Dehors, la traversée ne se fait plus sentir.
+    arreter();
+    entree.classList.remove('ouverte', 'immediate');
+    pousser.focus();
+  });
+  return entree;
+}

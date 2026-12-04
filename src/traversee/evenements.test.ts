@@ -1,8 +1,24 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getLang, setLang } from '../i18n/i18n';
-import { arreter, avancer, demarrer, DUREE_ETAPE, etapeCourante, etapes, numeroEtape } from './evenements';
+import {
+  arreter,
+  DUREE,
+  DUREE_RETOUR,
+  evenementCourant,
+  evenements,
+  retour,
+  surprendre,
+  type Evenement,
+} from './evenements';
 
-describe('traversée', () => {
+function jusquAuControle(): void {
+  while (evenementCourant()?.langue !== 'en') {
+    arreter();
+    surprendre();
+  }
+}
+
+describe('traversée ressentie', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.useFakeTimers();
@@ -13,75 +29,77 @@ describe('traversée', () => {
     vi.useRealTimers();
   });
 
-  it('enchaîne les étapes et s’arrête sur la pause', () => {
-    const langues: string[] = [];
+  it('fait ressentir un événement, puis le laisse passer', () => {
+    surprendre(() => 0);
+    expect(evenementCourant()?.secousse).toBe(true);
 
-    demarrer();
-    for (const etape of etapes) {
-      expect(etapeCourante()).toBe(etape);
-      langues.push(getLang());
-      vi.advanceTimersByTime(DUREE_ETAPE);
-    }
-
-    expect(langues).toEqual(['fr', 'fr', 'en', 'fr', 'fr']);
-    expect(etapeCourante()?.pause).toBe(true);
-    expect(numeroEtape()).toBe(etapes.length);
+    vi.advanceTimersByTime(DUREE);
+    expect(evenementCourant()).toBeUndefined();
   });
 
-  it('rend sa langue à un utilisateur anglophone', () => {
-    setLang('en');
-    demarrer(10);
+  it('garde la pause en famille jusqu’à ce qu’on reprenne la visite', () => {
+    while (!evenementCourant()?.pause) {
+      arreter();
+      surprendre();
+    }
 
-    vi.advanceTimersByTime(30);
-    expect(getLang()).toBe('fr');
+    vi.advanceTimersByTime(DUREE * 10);
+    expect(evenementCourant()?.pause).toBe(true);
+  });
 
-    vi.advanceTimersByTime(10);
+  it('ne répète jamais deux fois de suite le même événement', () => {
+    const vus: (Evenement | undefined)[] = [];
+    for (let i = 0; i < 6; i += 1) {
+      surprendre(() => 0);
+      vus.push(evenementCourant());
+      arreter();
+    }
+    for (let i = 1; i < vus.length; i += 1) {
+      expect(vus[i]).not.toBe(vus[i - 1]);
+    }
+  });
+
+  it('attend la fin d’un événement avant le suivant', () => {
+    surprendre(() => 0);
+    const premier = evenementCourant();
+
+    surprendre(() => 0.99);
+
+    expect(evenementCourant()).toBe(premier);
+  });
+
+  it('passe en anglais au contrôle britannique, puis rend la langue', () => {
+    jusquAuControle();
     expect(getLang()).toBe('en');
-  });
 
-  it('s’arrête à la demande et restaure la langue', () => {
-    demarrer(10);
-    vi.advanceTimersByTime(20);
-
-    arreter();
-    vi.advanceTimersByTime(100);
-
-    expect(etapeCourante()).toBeUndefined();
+    vi.advanceTimersByTime(DUREE);
     expect(getLang()).toBe('fr');
+    // Le retour côté français est annoncé, puis s’efface.
+    expect(evenementCourant()).toBe(retour);
+
+    vi.advanceTimersByTime(DUREE_RETOUR);
+    expect(evenementCourant()).toBeUndefined();
   });
 
-  it('repart du début si on la relance', () => {
-    demarrer(10);
-    vi.advanceTimersByTime(20);
-
-    demarrer(10);
-
-    expect(numeroEtape()).toBe(1);
-    expect(getLang()).toBe('fr');
-  });
-
-  it('avance à la demande puis reprend le minuteur', () => {
-    demarrer(10);
-    vi.advanceTimersByTime(5);
-
-    avancer();
-    expect(numeroEtape()).toBe(2);
-
-    vi.advanceTimersByTime(9);
-    expect(numeroEtape()).toBe(2);
-    vi.advanceTimersByTime(1);
-    expect(numeroEtape()).toBe(3);
-  });
-
-  it('n’avance ni au repos ni après la dernière étape', () => {
-    avancer();
-    expect(numeroEtape()).toBe(0);
-
-    demarrer(10);
-    for (let i = 0; i < etapes.length + 2; i += 1) {
-      avancer();
+  it('prévient sans émoji, en phrases courtes', () => {
+    for (const { message } of [...evenements, retour]) {
+      for (const phrase of [message.fr, message.en]) {
+        expect(phrase).not.toMatch(/\p{Extended_Pictographic}/u);
+        expect(phrase.length).toBeLessThan(80);
+      }
     }
-    expect(numeroEtape()).toBe(etapes.length);
+  });
+
+  it('laisse en anglais un visiteur anglophone', () => {
+    setLang('en');
+    const listener = vi.fn();
+    window.addEventListener('langchange', listener);
+    jusquAuControle();
+    arreter();
+
+    expect(getLang()).toBe('en');
+    expect(listener).not.toHaveBeenCalled();
+    window.removeEventListener('langchange', listener);
   });
 
   it('ne prévient pas quand rien n’est en cours', () => {

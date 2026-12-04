@@ -1,75 +1,66 @@
 import { getLang, setLang, type Lang, type Texte } from '../i18n/i18n';
 
-export interface Etape {
+// La traversée sous la Manche ne se voit pas : on la ressent pendant la visite.
+export interface Evenement {
   message: Texte;
-  // Position du train entre Calais (0) et Folkestone (100).
-  trajet: number;
   ombre?: boolean;
   secousse?: boolean;
   pause?: boolean;
   langue?: Lang;
 }
 
-export const etapes: Etape[] = [
+export const evenements: Evenement[] = [
   {
-    trajet: 25,
     secousse: true,
     message: {
-      fr: '🌊 Remous sous la Manche : accrochez-vous !',
-      en: '🌊 Rough water in the Channel: hold on!',
+      fr: 'Remous sous la Manche : accrochez-vous !',
+      en: 'Rough water in the Channel: hold on!',
     },
   },
   {
-    trajet: 60,
     ombre: true,
     message: {
-      fr: '🌑 Passage dans le tunnel : l’ombre tombe sur le musée.',
-      en: '🌑 Entering the tunnel: a shadow falls over the museum.',
+      fr: 'Passage dans le tunnel : le musée passe en mode sombre.',
+      en: 'Entering the tunnel: the museum switches to dark mode.',
     },
   },
   {
-    trajet: 100,
-    ombre: true,
     langue: 'en',
     message: {
-      fr: '🇬🇧 Contrôle britannique : le musée passe en anglais.',
-      en: '🇬🇧 British border control: the museum is now in English.',
+      fr: 'Contrôle britannique : le musée passe en anglais.',
+      en: 'British border control: the museum is now in English.',
     },
   },
   {
-    trajet: 0,
-    langue: 'fr',
-    message: {
-      fr: '🇫🇷 Retour côté français : le musée repasse en français.',
-      en: '🇫🇷 Back on the French side: the museum is now in French.',
-    },
-  },
-  {
-    trajet: 0,
     pause: true,
     message: {
-      fr: '🎲 Pause en famille : un quiz pour passer le temps ?',
-      en: '🎲 Family break: how about a quiz to pass the time?',
+      fr: 'Pause en famille : répondez à la question pour reprendre la visite.',
+      en: 'Family break: answer the question to carry on with the visit.',
     },
   },
 ];
 
-export const DUREE_ETAPE = 12000;
+// À la fin du contrôle britannique, on annonce le retour côté français.
+export const retour: Evenement = {
+  message: {
+    fr: 'Retour côté français : le musée repasse en français.',
+    en: 'Back on the French side: the museum returns to your language.',
+  },
+};
 
-let position = -1;
+export const DUREE = 12000;
+export const DUREE_RETOUR = 5000;
+
+let courant: Evenement | undefined;
+let precedent: Evenement | undefined;
 let langueInitiale: Lang = 'fr';
 let minuteur: number | undefined;
-let dureeEtape = DUREE_ETAPE;
 
-export function etapeCourante(): Etape | undefined {
-  return etapes[position];
+export function evenementCourant(): Evenement | undefined {
+  return courant;
 }
 
-export function numeroEtape(): number {
-  return position + 1;
-}
-
-// Ne change la langue que si nécessaire, pour ne pas redessiner la page à chaque étape.
+// Ne change la langue que si nécessaire, pour ne pas redessiner la page pour rien.
 function utiliserLangue(langue: Lang): void {
   if (langue !== getLang()) {
     setLang(langue);
@@ -80,36 +71,41 @@ function prevenir(): void {
   window.dispatchEvent(new Event('traverseechange'));
 }
 
-function aller(cible: number): void {
-  window.clearTimeout(minuteur);
-  position = cible;
-  utiliserLangue(etapeCourante()?.langue ?? langueInitiale);
-  prevenir();
-  if (position < etapes.length - 1) {
-    minuteur = window.setTimeout(() => aller(position + 1), dureeEtape);
-  }
-}
-
 export function arreter(): void {
-  if (position < 0) {
+  window.clearTimeout(minuteur);
+  if (!courant) {
     return;
   }
-  window.clearTimeout(minuteur);
-  position = -1;
+  courant = undefined;
   utiliserLangue(langueInitiale);
   prevenir();
 }
 
-export function demarrer(duree = DUREE_ETAPE): void {
+// Fin naturelle d’un événement : après l’anglais, le retour est annoncé.
+function passer(): void {
+  const fini = courant;
   arreter();
-  langueInitiale = getLang();
-  dureeEtape = duree;
-  aller(0);
+  if (fini?.langue) {
+    courant = retour;
+    prevenir();
+    minuteur = window.setTimeout(arreter, DUREE_RETOUR);
+  }
 }
 
-// Passe à l’événement suivant sans attendre, pour une démonstration.
-export function avancer(): void {
-  if (position >= 0 && position < etapes.length - 1) {
-    aller(position + 1);
+// Un événement au hasard, jamais deux fois le même de suite.
+export function surprendre(hasard = Math.random): void {
+  if (courant) {
+    return;
+  }
+  const possibles = evenements.filter((evenement) => evenement !== precedent);
+  const choisi = possibles[Math.floor(hasard() * possibles.length)] as Evenement;
+  courant = choisi;
+  precedent = choisi;
+  langueInitiale = getLang();
+  utiliserLangue(choisi.langue ?? langueInitiale);
+  prevenir();
+  // La pause en famille dure le temps de répondre à sa question.
+  if (!choisi.pause) {
+    minuteur = window.setTimeout(passer, DUREE);
   }
 }
