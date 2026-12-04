@@ -1,6 +1,7 @@
 {
   "name": "nuit-info-2026",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
