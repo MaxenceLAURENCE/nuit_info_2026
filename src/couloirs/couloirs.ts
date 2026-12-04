@@ -1,3 +1,4 @@
+import { creerElement as creer } from '../dom';
 import { AUJOURDHUI, jalons } from '../frise/jalons';
 import { t, type Texte } from '../i18n/i18n';
 import autres from './oeuvres.json';
@@ -39,18 +40,6 @@ let position = 0;
 let tour = 0;
 
 const borner = (angle: number): number => Math.min(FACE, Math.max(-FACE, angle));
-
-function creer<K extends keyof HTMLElementTagNameMap>(
-  doc: Document,
-  balise: K,
-  classe: string,
-  texte = '',
-): HTMLElementTagNameMap[K] {
-  const element = doc.createElement(balise);
-  element.className = classe;
-  element.textContent = texte;
-  return element;
-}
 
 function rangDuCouloir(annee: number): number {
   return couloirs.findIndex(({ jusqua }) => annee <= jusqua);

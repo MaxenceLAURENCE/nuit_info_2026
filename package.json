@@ -30,5 +30,8 @@
     "workbox-build": {
       "glob": "^14.0.0"
     }
+  },
+  "dependencies": {
+    "clsx": "2.1.1"
   }
 }
