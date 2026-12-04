@@ -1,6 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getLang, setLang } from '../i18n/i18n';
-import { arreter, DUREE, evenementCourant, surprendre, type Evenement } from './evenements';
+import {
+  arreter,
+  DUREE,
+  DUREE_RETOUR,
+  evenementCourant,
+  evenements,
+  retour,
+  surprendre,
+  type Evenement,
+} from './evenements';
 
 function jusquAuControle(): void {
   while (evenementCourant()?.langue !== 'en') {
@@ -65,6 +74,20 @@ describe('traversée ressentie', () => {
 
     vi.advanceTimersByTime(DUREE);
     expect(getLang()).toBe('fr');
+    // Le retour côté français est annoncé, puis s’efface.
+    expect(evenementCourant()).toBe(retour);
+
+    vi.advanceTimersByTime(DUREE_RETOUR);
+    expect(evenementCourant()).toBeUndefined();
+  });
+
+  it('prévient sans émoji, en phrases courtes', () => {
+    for (const { message } of [...evenements, retour]) {
+      for (const phrase of [message.fr, message.en]) {
+        expect(phrase).not.toMatch(/\p{Extended_Pictographic}/u);
+        expect(phrase.length).toBeLessThan(80);
+      }
+    }
   });
 
   it('laisse en anglais un visiteur anglophone', () => {

@@ -40,7 +40,16 @@ export const evenements: Evenement[] = [
   },
 ];
 
+// À la fin du contrôle britannique, on annonce le retour côté français.
+export const retour: Evenement = {
+  message: {
+    fr: 'Retour côté français : le musée repasse en français.',
+    en: 'Back on the French side: the museum returns to your language.',
+  },
+};
+
 export const DUREE = 12000;
+export const DUREE_RETOUR = 5000;
 
 let courant: Evenement | undefined;
 let precedent: Evenement | undefined;
@@ -72,6 +81,17 @@ export function arreter(): void {
   prevenir();
 }
 
+// Fin naturelle d’un événement : après l’anglais, le retour est annoncé.
+function passer(): void {
+  const fini = courant;
+  arreter();
+  if (fini?.langue) {
+    courant = retour;
+    prevenir();
+    minuteur = window.setTimeout(arreter, DUREE_RETOUR);
+  }
+}
+
 // Un événement au hasard, jamais deux fois le même de suite.
 export function surprendre(hasard = Math.random): void {
   if (courant) {
@@ -86,6 +106,6 @@ export function surprendre(hasard = Math.random): void {
   prevenir();
   // La pause en famille dure le temps de répondre à sa question.
   if (!choisi.pause) {
-    minuteur = window.setTimeout(arreter, DUREE);
+    minuteur = window.setTimeout(passer, DUREE);
   }
 }

@@ -15,9 +15,9 @@ test('la traversée se ressent en marchant dans le musée', async ({ page }) => 
   for (let pas = 0; pas < 6; pas += 1) {
     await page.mouse.wheel(0, 400);
   }
-  // La phrase n’est pas affichée, mais les lecteurs d’écran l’annoncent.
-  await expect(message).not.toBeEmpty();
-  expect((await page.locator('#bandeau').boundingBox())?.height ?? 0).toBeLessThanOrEqual(1);
+  // L’événement est annoncé clairement, sans émoji.
+  await expect(message).toBeVisible();
+  await expect(message).not.toHaveText(/\p{Extended_Pictographic}/u);
 
   await page.getByRole('button', { name: /^(Ressortir|Step outside)$/ }).click();
   await expect(message).toBeEmpty();
